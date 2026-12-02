@@ -49,6 +49,25 @@
   resize: vertical;
 }
 
+.input[aria-invalid='true'] {
+  border-color: var(--color-terra-dark);
+}
+
+.fieldError {
+  color: var(--color-terra-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Поле-пастка для ботів: поза екраном, але не display: none — частина ботів такі поля пропускає. */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .fieldset {
   margin: 0;
   padding: 0;
@@ -135,7 +154,12 @@
 }
 
 .noteAlert {
-  color: var(--color-choco);
+  color: var(--color-terra-dark);
+  font-weight: 600;
+}
+
+.noteSuccess {
+  color: var(--color-sage-dark);
   font-weight: 600;
 }
 

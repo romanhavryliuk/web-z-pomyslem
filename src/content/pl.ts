@@ -415,11 +415,11 @@ export const contactForm = {
     after: '.',
   },
   submit: 'Wyślij zapytanie',
-  note: 'Formularz jeszcze nie wysyła wiadomości. Do tego czasu napisz do mnie bezpośrednio — kontakty znajdziesz w tej sekcji.',
-  // notReady — поки форма не надсилає. Решта — для етапу відправки (Server Action), поки не використовується свідомо. Потребують вичитки носієм.
+  note: 'Odpowiadam w 1–⁠2 dni robocze.',
+  // Приховане поле-пастка для ботів (honeypot). Людина його не бачить.
+  honeypotLabel: 'Nie wypełniaj tego pola',
+  // Повідомлення Server Action sendContact. Потребують вичитки носієм.
   messages: {
-    notReady:
-      'Wiadomość nie została wysłana — formularz jeszcze nie działa. Napisz do mnie bezpośrednio, kontakty znajdziesz w tej sekcji.',
     sending: 'Wysyłam…',
     success: 'Dziękuję! Twoje zapytanie dotarło. Odpowiem w 1–⁠2 dni robocze.',
     error:

@@ -59,6 +59,13 @@
     0 16px 22px -10px rgb(126 52 24 / 0.5);
 }
 
+/* Поки форма надсилається: без підйому й натиску, курсор показує очікування. */
+.button:disabled {
+  opacity: 0.75;
+  cursor: progress;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button:hover,
   .button:active {
