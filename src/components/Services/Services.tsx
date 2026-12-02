@@ -31,14 +31,23 @@ export const Services = () => {
           </li>
         ))}
       </ul>
-      <div className={css.care}>
-        <p>
-          <strong>{care.title}</strong>{' '}
-          <span className={css.careText}>{care.text}</span>
+      <div className={css.extras}>
+        <p className={css.pricingNote}>
+          {servicesSection.pricesUpdated} {servicesSection.notIncluded}
         </p>
-        <a href={care.cta.href} className={css.careLink}>
-          {care.cta.label}
-        </a>
+        <p className={css.promo}>
+          <strong>{servicesSection.firstClients.title}</strong>{' '}
+          {servicesSection.firstClients.text}
+        </p>
+        <div className={css.care}>
+          <p>
+            <strong>{care.title}</strong>{' '}
+            <span className={css.careText}>{care.text}</span>
+          </p>
+          <a href={care.cta.href} className={css.careLink}>
+            {care.cta.label}
+          </a>
+        </div>
       </div>
     </section>
   );

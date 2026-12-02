@@ -3,9 +3,9 @@
 // U+2060 (word joiner) після «–» у діапазонах: «2–4 tygodnie» не рветься на тире.
 
 export const meta = {
-  title: 'web z pomysłem — strony i boty dla małych firm',
+  title: 'Strony internetowe dla firm i specjalistów — web z pomysłem',
   description:
-    'Szybkie strony internetowe i boty na Telegramie dla małych firm. Stała cena przed startem.',
+    'Strony internetowe, wizytówki i boty na Telegramie dla firm i specjalistów. Zdalnie w całej Polsce. Stała cena przed startem, na start tylko 30% zaliczki.',
   skipLink: 'Przejdź do treści',
 } as const;
 
@@ -24,23 +24,24 @@ export const nav = {
 } as const;
 
 export const hero = {
-  eyebrow: 'Strony i boty dla małych firm',
+  eyebrow: 'Dla firm i specjalistów · zdalnie w całej Polsce',
   // Фрагмент highlight має жовтий маркер, тому H1 розбитий на частини.
   // Після односкладового «z» — нерозривний пробіл: «z pomysłem» не рветься.
+  // «Strony internetowe» — основний пошуковий запит, тому він у H1.
   title: {
-    before: 'Strony ',
+    before: 'Strony internetowe ',
     highlight: 'z pomysłem',
     after: ', nie z szablonu.',
   },
   subtitle:
-    'Projektuję i koduję szybkie strony oraz boty na Telegramie. Rozmawiasz bezpośrednio z osobą, która pisze kod, a cenę znasz przed startem.',
+    'Projektuję i koduję szybkie strony, wizytówki i boty na Telegramie. Rozmawiasz bezpośrednio z osobą, która pisze kod, a cenę znasz przed startem.',
   // Назви й ціни беруться з services за id — щоб ціна в hero не розійшлася з картками.
   // Перед «·» — нерозривний пробіл: новий рядок не почнеться з крапки.
   priceServiceIds: ['landing', 'firmowa'],
   priceSeparator: ' · ',
   primaryCta: { label: 'Wyceń projekt →', href: '#kontakt' },
   secondaryCta: { label: 'Zobacz projekty ↓', href: '#projekty' },
-  note: 'Bezpłatna wycena na piśmie w 1–⁠2 dni robocze',
+  note: 'Odpowiadam do 24 h w dni robocze · wycena na piśmie gratis',
   imageAlt:
     'Duża żarówka w stylu retro ze świecącym żarnikiem, w mosiężnej oprawie na terakotowej podstawie',
   mascotAlt: 'Żarówka — symbol pomysłu',
@@ -51,7 +52,8 @@ export const trustBar = {
   ariaLabel: 'Co obiecuję',
   items: [
     { id: 'price', text: 'Stała cena na piśmie' },
-    { id: 'reply', text: 'Odpowiadam w 1–⁠2 dni robocze' },
+    { id: 'reply', text: 'Odpowiadam do 24 h w dni robocze' },
+    { id: 'deposit', text: 'Na start tylko 30% zaliczki' },
     { id: 'ownership', text: 'Domena na Twoje dane, kod na własność' },
     { id: 'speed', text: 'Cel: PageSpeed 90+ na telefonie' },
     { id: 'languages', text: 'Po polsku i po ukraińsku' },
@@ -62,17 +64,26 @@ export const servicesSection = {
   id: 'uslugi',
   eyebrow: '01 — Usługi i ceny',
   title: 'Co mogę dla Ciebie zrobić',
-  lead: 'Cztery usługi z ceną „od” podaną z góry. Dokładną kwotę zapisujemy w wycenie, zanim cokolwiek zapłacisz.',
+  lead: 'Cztery usługi z ceną „od” podaną z góry. To kwoty końcowe, bez ukrytych dopłat. Dokładną sumę zapisujemy w wycenie, zanim cokolwiek zapłacisz.',
   forWhomLabel: 'Dla kogo:',
+  // Дату оновлювати разом із цінами.
+  pricesUpdated: 'Ceny aktualne na grudzień 2026.',
+  notIncluded:
+    'Poza ceną: domena (zwykle 50–⁠100 zł rocznie) oraz płatne zdjęcia czy wtyczki, jeśli będą potrzebne. Ich koszt zawsze podaję w wycenie.',
+  firstClients: {
+    title: '−30% dla pierwszych 3 klientów.',
+    text: 'W zamian za szczerą opinię i zgodę na pokazanie projektu jako case study.',
+  },
 } as const;
 
 // id збігаються з id опцій поля «Czego potrzebujesz?» у contactForm.fields.services.
 export const services = [
   {
     id: 'landing',
-    title: 'Landing page',
+    title: 'Landing page / wizytówka',
     promise: 'Jedna strona, jeden cel: zapytania od klientów.',
-    forWhom: 'nowa firma, kampania albo jedna usługa do wypromowania.',
+    forWhom:
+      'specjalista (np. trener, psycholog, fotograf), nowa firma albo jedna usługa do wypromowania.',
     includes: [
       'Układ i treść nastawione na jedno działanie: telefon, formularz, zapis',
       'Wersja mobilna i podstawowe SEO',
@@ -86,7 +97,7 @@ export const services = [
     id: 'firmowa',
     title: 'Strona firmowa',
     promise: 'Klient znajdzie odpowiedź, zanim do Ciebie zadzwoni.',
-    forWhom: 'firma usługowa, która chce być widoczna w swojej okolicy.',
+    forWhom: 'firma usługowa lub gabinet, które chcą być widoczne w swojej okolicy.',
     includes: [
       'Do 6 podstron i formularz',
       'Mapa, lokalne SEO i pomoc z profilem firmy w Google',
@@ -116,7 +127,7 @@ export const services = [
     title: 'Boty na Telegramie',
     promise: 'Odpowiada klientom, kiedy Ty pracujesz.',
     forWhom:
-      'salony, warsztaty i sklepy, które przyjmują zapisy na czacie, np. z klientami z Ukrainy.',
+      'salony, gabinety, warsztaty i sklepy, które przyjmują zapisy na czacie, np. z klientami z Ukrainy.',
     includes: [
       'Zapisy i przypomnienia',
       'Powiadomienia o zamówieniach',
@@ -130,7 +141,7 @@ export const services = [
 
 export const care = {
   title: 'Opieka nad stroną — od 99 zł / mies.',
-  text: 'Aktualizacje, kopie zapasowe i drobne zmiany treści. Możesz zrezygnować w dowolnym miesiącu.',
+  text: 'Aktualizacje, kopie zapasowe i do 30 minut drobnych zmian treści w miesiącu. Możesz zrezygnować w dowolnym miesiącu.',
   cta: { label: 'Zapytaj o opiekę →', href: '#kontakt' },
 } as const;
 
@@ -138,7 +149,8 @@ export const projectsSection = {
   id: 'projekty',
   eyebrow: '02 — Projekty',
   title: 'Projekty, które możesz kliknąć',
-  lead: 'Na razie pokazuję własne projekty i jeden projekt pokazowy dla fikcyjnej firmy usługowej. Wszystkie działają — sprawdź je na telefonie.',
+  lead: 'Projekt pokazowy dla fikcyjnej firmy usługowej — tak może wyglądać Twoja strona. Niżej kilka moich aplikacji. Wszystkie działają, sprawdź je na telefonie.',
+  otherTitle: 'Inne moje projekty',
 } as const;
 
 export const featuredProject = {
@@ -228,18 +240,6 @@ export const projects = [
       alt: 'Strona główna PixaSearch z wyszukiwarką zdjęć i filmów',
     },
   },
-  {
-    id: 'getmatch',
-    type: 'Bot na Telegramie',
-    title: 'GetMatch UA',
-    description:
-      'Bot randkowy z profilami i wzajemnymi polubieniami. Node.js, TypeScript.',
-    href: 'https://t.me/getmatch_ua_bot',
-    linkLabel: 'Otwórz bota →',
-    ariaLabel: 'Otwórz bota GetMatch UA',
-    // У бота немає сторінки для скріна — лишається ілюстрація чату.
-    screenshot: null,
-  },
 ] as const;
 
 export const audit = {
@@ -265,7 +265,7 @@ export const processSection = {
       id: 'projekt',
       label: 'Krok 2 · zwykle 2–⁠4 dni',
       title: 'Projekt',
-      text: 'Makieta i styl. Poprawiamy, zanim napiszę kod.',
+      text: 'Makieta i styl, 2 rundy poprawek, zanim napiszę kod. Nie pasuje? Kończymy, a płacisz tylko 30% zaliczki.',
     },
     {
       id: 'kodowanie',
@@ -286,7 +286,10 @@ export const about = {
   id: 'o-mnie',
   eyebrow: '04 — O mnie',
   title: 'Cześć, jestem Roman',
-  text: 'Jestem frontend developerem. Pracuję z Reactem, Next.js i TypeScriptem, a boty buduję w Node.js. Po godzinach tworzę muzykę, więc lubię, kiedy strona ma rytm. Rozmawiam po polsku i po ukraińsku.',
+  // Для структурованих даних (JSON-LD), на сторінці не показуються.
+  fullName: 'Roman Havryliuk',
+  jobTitle: 'Frontend developer',
+  text: 'Jestem frontend developerem. Pracuję z Reactem, Next.js i TypeScriptem, a boty buduję w Node.js. Po godzinach tworzę muzykę, więc lubię, kiedy strona ma rytm. Rozmawiam po polsku i po ukraińsku. Biorę 2–⁠3 projekty miesięcznie, żeby każdy dostał moją pełną uwagę.',
   chips: [
     'Polski i ukraiński',
     'React · Next.js · TypeScript',
@@ -337,15 +340,21 @@ export const faq = [
     id: 'platnosc',
     question: 'Jak wygląda płatność?',
     answer:
-      '50% przed startem, 50% po odbiorze. Cena się nie zmienia, chyba że razem rozszerzymy zakres.',
+      '30% zaliczki na start — za makietę. Jeśli po 2 rundach poprawek makieta Ci nie odpowiada, kończymy współpracę i nic więcej nie płacisz. Pozostałe 70% po odbiorze, przed publikacją. Cena się nie zmienia, chyba że razem rozszerzymy zakres.',
+  },
+  {
+    id: 'zdalnie',
+    question: 'Pracujesz tylko lokalnie?',
+    answer:
+      'Nie, pracuję zdalnie z klientami z całej Polski. Rozmawiamy online albo przez telefon, a postęp widzisz pod roboczym linkiem.',
   },
 ] as const;
 
 export const contact = {
   id: 'kontakt',
-  status: 'Wolne terminy: [miesiąc]',
+  status: '2–⁠3 projekty miesięcznie · wolne terminy: [miesiąc]',
   title: 'Bezpłatna wycena albo mini-audyt Twojej strony',
-  text: 'Napisz kilka słów o firmie. Odpowiem z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
+  text: 'Napisz kilka słów o firmie. Odpowiem do 24 h w dni robocze z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
   // Заглушки в [дужках] Роман заповнює сам.
   // Порядок: спершу канали, якими користується більшість поляків, Telegram — останнім.
   channels: [
@@ -396,7 +405,7 @@ export const contactForm = {
       label: 'Czego potrzebujesz?',
       isRequired: false,
       options: [
-        { id: 'landing', label: 'Landing page' },
+        { id: 'landing', label: 'Landing page / wizytówka' },
         { id: 'firmowa', label: 'Strona firmowa' },
         { id: 'redesign', label: 'Redesign' },
         { id: 'bot', label: 'Bot na Telegramie' },
@@ -417,13 +426,13 @@ export const contactForm = {
     after: '.',
   },
   submit: 'Wyślij zapytanie',
-  note: 'Odpowiadam w 1–⁠2 dni robocze.',
+  note: 'Odpowiadam do 24 h w dni robocze.',
   // Приховане поле-пастка для ботів (honeypot). Людина його не бачить.
   honeypotLabel: 'Nie wypełniaj tego pola',
   // Повідомлення Server Action sendContact. Потребують вичитки носієм.
   messages: {
     sending: 'Wysyłam…',
-    success: 'Dziękuję! Twoje zapytanie dotarło. Odpowiem w 1–⁠2 dni robocze.',
+    success: 'Dziękuję! Twoje zapytanie dotarło. Odpowiem do 24 h w dni robocze.',
     error:
       'Coś poszło nie tak. Spróbuj ponownie albo napisz na WhatsAppie lub e-mailem.',
     rateLimited: 'Za dużo prób. Spróbuj ponownie za kilka minut.',
@@ -439,7 +448,7 @@ export const footer = {
       id: 'uslugi',
       title: 'Usługi',
       links: [
-        { label: 'Landing page', href: '/#uslugi' },
+        { label: 'Landing page / wizytówka', href: '/#uslugi' },
         { label: 'Strona firmowa', href: '/#uslugi' },
         { label: 'Redesign i opieka', href: '/#uslugi' },
         { label: 'Boty na Telegramie', href: '/#uslugi' },
@@ -470,7 +479,7 @@ export const footer = {
     },
   ],
   copyright:
-    '© 2026 web z pomysłem — szybkie strony i boty na Telegramie dla małych firm.',
+    '© 2026 web z pomysłem — strony internetowe i boty na Telegramie dla firm i specjalistów.',
   // Сторінки cookies немає: сайт нічого не зберігає на пристрої (ст. 399 PKE).
   // Повернути посилання, якщо з'явиться аналітика, карти чи вбудоване відео.
   legalLinks: [

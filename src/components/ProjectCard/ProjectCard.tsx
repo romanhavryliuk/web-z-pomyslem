@@ -14,7 +14,8 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
       <ProjectThumb screenshot={project.screenshot} />
       <div className={css.body}>
         <p className={css.type}>{project.type}</p>
-        <h3 className={css.title}>{project.title}</h3>
+        {/* h4: картки йдуть під заголовком «Inne moje projekty» (h3). */}
+        <h4 className={css.title}>{project.title}</h4>
         <p className={css.description}>{project.description}</p>
         <a
           href={project.href}

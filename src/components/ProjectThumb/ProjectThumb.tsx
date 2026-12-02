@@ -4,9 +4,9 @@ import css from './ProjectThumb.module.css';
 // Розміри WebP-файлів у public/images/projects (16:10).
 const SCREENSHOT_WIDTH = 720;
 const SCREENSHOT_HEIGHT = 450;
-// 4 колонки на 1440, 2 — з 768, одна — на телефоні.
+// 3 колонки на 1440, 2 — з 768, одна — на телефоні.
 const SCREENSHOT_SIZES =
-  '(min-width: 1440px) 280px, (min-width: 768px) 340px, 90vw';
+  '(min-width: 1440px) 380px, (min-width: 768px) 340px, 90vw';
 
 type Screenshot = {
   src: string;

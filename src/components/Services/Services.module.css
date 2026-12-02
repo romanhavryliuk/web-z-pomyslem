@@ -19,6 +19,23 @@
   display: flex;
 }
 
+.extras {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pricingNote {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.promo {
+  padding: 18px 28px;
+  border-radius: 20px;
+  background-color: var(--color-butter);
+}
+
 .care {
   display: flex;
   flex-wrap: wrap;
