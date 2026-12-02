@@ -1,0 +1,157 @@
+/* Нижче шапки (z-index 20): меню бургера має перекривати кнопку. */
+.wrapper {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  transition:
+    opacity var(--motion-normal) var(--motion-ease),
+    transform var(--motion-normal) var(--motion-ease),
+    visibility 0s linear 0s;
+}
+
+/* visibility, а не лише opacity: прихована кнопка не має ловити фокус і кліки. */
+.isHidden {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--motion-normal) var(--motion-ease),
+    transform var(--motion-normal) var(--motion-ease),
+    visibility 0s linear var(--motion-normal);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease),
+    visibility 0s linear var(--motion-fast);
+}
+
+.menu.isOpen {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-choco);
+  text-decoration: none;
+}
+
+.label {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-clay);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 8px 16px -8px rgb(42 33 28 / 0.45);
+}
+
+.item:focus-visible {
+  outline: none;
+}
+
+.item:focus-visible .label {
+  outline: 3px solid var(--color-choco);
+  outline-offset: 2px;
+}
+
+.whatsapp {
+  background-color: var(--color-whatsapp);
+}
+
+.telegram {
+  background-color: var(--color-telegram);
+}
+
+.phone {
+  background-color: var(--color-choco);
+}
+
+.email {
+  background-color: var(--color-terra);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-terra);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.22),
+    0 10px 20px -8px rgb(42 33 28 / 0.45);
+  cursor: pointer;
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--color-choco);
+  outline-offset: 3px;
+}
+
+.toggleIcon {
+  fill: none;
+  stroke: var(--color-cream);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover {
+    transform: translateY(-2px);
+  }
+
+  .item:hover .label {
+    background-color: var(--color-cream);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper,
+  .isHidden,
+  .menu,
+  .toggle {
+    transition: none;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .wrapper {
+    right: 28px;
+    bottom: 28px;
+  }
+}

@@ -29,10 +29,11 @@
   max-width: 480px;
 }
 
+/* Компактно: ті самі канали є в плаваючій кнопці, тут — запасний варіант для тих, хто не любить форми. */
 .channels {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
   margin-top: 4px;
   padding: 0;
   list-style: none;
@@ -41,9 +42,10 @@
 .channel {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px;
-  border-radius: 20px;
+  gap: 12px;
+  height: 100%;
+  padding: 8px 14px 8px 8px;
+  border-radius: 16px;
   background-color: var(--color-surface);
   color: var(--color-choco);
   text-decoration: none;
@@ -54,8 +56,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   background-color: var(--color-choco);
 }
@@ -69,7 +71,7 @@
 
 .channelLabel {
   color: var(--color-muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .channelValue {
@@ -83,8 +85,8 @@
     padding: 40px;
   }
 
-  .channelValue {
-    font-size: 18px;
+  .channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -96,6 +98,11 @@
 
   .intro {
     flex: 1 1 380px;
+  }
+
+  /* Колонка поруч із формою вузька: у дві колонки e-mail рветься посередині. */
+  .channels {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .title {

@@ -23,6 +23,9 @@
   --color-dark-card: #3a2f28;
   --color-on-dark-muted: #d9cdbf;
   --color-on-dark-text: #e3d8cb;
+  /* Темніший відтінок фірмового зеленого WhatsApp: світла іконка на ньому має контраст > 3:1. */
+  --color-whatsapp: #128c7e;
+  --color-telegram: #2479b3;
   --motion-fast: 180ms;
   --motion-normal: 240ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);

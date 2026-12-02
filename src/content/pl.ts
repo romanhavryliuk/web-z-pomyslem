@@ -2,6 +2,16 @@
 //   — нерозривний пробіл: ціни й «1–2 dni» не мають розриватися між рядками.
 // U+2060 (word joiner) після «–» у діапазонах: «2–4 tygodnie» не рветься на тире.
 
+// Контакти в одному місці: їх використовують контакти, футер, політика й плаваючі кнопки.
+const CONTACT_EMAIL = 'romanfest1221@gmail.com';
+const PHONE_DIGITS = '48535692022';
+const PHONE_DISPLAY = '+48 535 692 022';
+const TELEGRAM_HANDLE = 'krokis_r';
+const WHATSAPP_HREF = `https://wa.me/${PHONE_DIGITS}`;
+const TELEGRAM_HREF = `https://t.me/${TELEGRAM_HANDLE}`;
+const PHONE_HREF = `tel:+${PHONE_DIGITS}`;
+const EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
+
 export const meta = {
   title: 'Strony internetowe dla firm i specjalistów — web z pomysłem',
   description:
@@ -295,8 +305,14 @@ export const about = {
     'React · Next.js · TypeScript',
     'Node.js · boty na Telegramie',
   ],
-  photoPlaceholder: '[Twoje zdjęcie]',
-  photoAlt: 'Roman, twórca web z pomysłem',
+  // Квадрат 680×680 — 2× від ширини блоку (340px).
+  photo: {
+    src: '/images/about/roman-portrait.webp',
+    width: 680,
+    height: 680,
+  },
+  photoAlt:
+    'Roman, twórca web z pomysłem, w czarnej bluzie na ulicy Warszawy, w tle Pałac Kultury',
 } as const;
 
 export const faqSection = {
@@ -361,26 +377,60 @@ export const contact = {
     {
       id: 'whatsapp',
       label: 'WhatsApp',
-      value: '+48 [numer]',
-      href: 'https://wa.me/48[numer]',
+      value: PHONE_DISPLAY,
+      href: WHATSAPP_HREF,
     },
     {
       id: 'email',
       label: 'E-mail',
-      value: 'kontakt@webzpomyslem.pl',
-      href: 'mailto:kontakt@webzpomyslem.pl',
+      value: CONTACT_EMAIL,
+      href: EMAIL_HREF,
     },
     {
       id: 'phone',
       label: 'Telefon',
-      value: '+48 [numer]',
-      href: 'tel:+48[numer]',
+      value: PHONE_DISPLAY,
+      href: PHONE_HREF,
     },
     {
       id: 'telegram',
-      label: 'Telegram — także po ukraińsku',
-      value: '@[twój_nick]',
-      href: 'https://t.me/[twój_nick]',
+      label: 'Telegram (też po ukraińsku)',
+      value: `@${TELEGRAM_HANDLE}`,
+      href: TELEGRAM_HREF,
+    },
+  ],
+} as const;
+
+// Плаваюча кнопка-бульбашка справа внизу: розкриває меню з усіма каналами.
+// Назва кнопки не змінюється: стан «відкрито/закрито» передає aria-expanded.
+export const quickContact = {
+  ariaLabel: 'Szybki kontakt',
+  toggleLabel: 'Kontakt',
+  items: [
+    {
+      channelId: 'whatsapp',
+      label: 'WhatsApp',
+      href: WHATSAPP_HREF,
+      isExternal: true,
+    },
+    {
+      channelId: 'telegram',
+      label: 'Telegram',
+      href: TELEGRAM_HREF,
+      isExternal: true,
+    },
+    {
+      // Номер, а не «Zadzwoń»: на комп'ютері tel: нічого не робить, а номер можна переписати.
+      channelId: 'phone',
+      label: PHONE_DISPLAY,
+      href: PHONE_HREF,
+      isExternal: false,
+    },
+    {
+      channelId: 'email',
+      label: 'E-mail',
+      href: EMAIL_HREF,
+      isExternal: false,
     },
   ],
 } as const;
@@ -468,12 +518,9 @@ export const footer = {
       id: 'kontakt',
       title: 'Kontakt',
       links: [
-        { label: 'WhatsApp', href: 'https://wa.me/48[numer]' },
-        { label: 'Telegram', href: 'https://t.me/[twój_nick]' },
-        {
-          label: 'kontakt@webzpomyslem.pl',
-          href: 'mailto:kontakt@webzpomyslem.pl',
-        },
+        { label: 'WhatsApp', href: WHATSAPP_HREF },
+        { label: 'Telegram', href: TELEGRAM_HREF },
+        { label: CONTACT_EMAIL, href: EMAIL_HREF },
         { label: 'GitHub', href: 'https://github.com/romanhavryliuk' },
       ],
     },
@@ -520,10 +567,7 @@ export const privacyPolicy = {
         'We wszystkich sprawach dotyczących danych napisz na adres:',
       ],
       items: [],
-      link: {
-        label: 'kontakt@webzpomyslem.pl',
-        href: 'mailto:kontakt@webzpomyslem.pl',
-      },
+      link: { label: CONTACT_EMAIL, href: EMAIL_HREF },
     },
     {
       id: 'dane',
