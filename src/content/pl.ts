@@ -3,9 +3,9 @@
 // U+2060 (word joiner) після «–» у діапазонах: «2–4 tygodnie» не рветься на тире.
 
 export const meta = {
-  title: 'web z pomysłem — strony i boty dla małych firm w Łodzi',
+  title: 'web z pomysłem — strony i boty dla małych firm',
   description:
-    'Szybkie strony internetowe i boty na Telegramie dla małych firm z Łodzi. Stała cena przed startem.',
+    'Szybkie strony internetowe i boty na Telegramie dla małych firm. Stała cena przed startem.',
   skipLink: 'Przejdź do treści',
 } as const;
 
@@ -25,7 +25,7 @@ export const nav = {
 } as const;
 
 export const hero = {
-  eyebrow: 'Strony i boty dla małych firm · Łódź',
+  eyebrow: 'Strony i boty dla małych firm',
   // Фрагмент highlight має жовтий маркер, тому H1 розбитий на частини.
   // Після односкладового «z» — нерозривний пробіл: «z pomysłem» не рветься.
   title: {
@@ -87,7 +87,7 @@ export const services = [
     id: 'firmowa',
     title: 'Strona firmowa',
     promise: 'Klient znajdzie odpowiedź, zanim do Ciebie zadzwoni.',
-    forWhom: 'firma usługowa, która chce być widoczna w Łodzi i okolicach.',
+    forWhom: 'firma usługowa, która chce być widoczna w swojej okolicy.',
     includes: [
       'Do 6 podstron i formularz',
       'Mapa, lokalne SEO i pomoc z profilem firmy w Google',
@@ -139,14 +139,14 @@ export const projectsSection = {
   id: 'projekty',
   eyebrow: '02 — Projekty',
   title: 'Projekty, które możesz kliknąć',
-  lead: 'Na razie pokazuję własne projekty i jeden projekt pokazowy dla fikcyjnej firmy z Łodzi. Wszystkie działają — sprawdź je na telefonie.',
+  lead: 'Na razie pokazuję własne projekty i jeden projekt pokazowy dla fikcyjnej firmy usługowej. Wszystkie działają — sprawdź je na telefonie.',
 } as const;
 
 export const featuredProject = {
   id: 'od-nowa',
   badge: 'Projekt pokazowy · marka fikcyjna',
   title: 'OD NOWA',
-  lead: 'Landing page usługi prania kanap z dojazdem w Łodzi.',
+  lead: 'Landing page usługi prania kanap z dojazdem do klienta.',
   description:
     'Kompletna strona: wygodna na telefonie, szybko się ładuje, ma jasną ofertę i formularz zapytania (w trybie demo). Tak może wyglądać Twoja.',
   tech: ['HTML · CSS · JavaScript', 'Vite', 'GitHub Pages'],
@@ -260,7 +260,7 @@ export const processSection = {
       id: 'rozmowa',
       label: 'Krok 1 · 15 min',
       title: 'Rozmowa',
-      text: 'Online albo przy kawie w Łodzi. Wycenę na piśmie dostajesz w 1–⁠2 dni.',
+      text: 'Online albo przez telefon. Wycenę na piśmie dostajesz w 1–⁠2 dni.',
     },
     {
       id: 'projekt',
@@ -287,12 +287,11 @@ export const about = {
   id: 'o-mnie',
   eyebrow: '04 — O mnie',
   title: 'Cześć, jestem Roman',
-  text: 'Jestem frontend developerem z Łodzi. Pracuję z Reactem, Next.js i TypeScriptem, a boty buduję w Node.js. Po godzinach tworzę muzykę, więc lubię, kiedy strona ma rytm. Rozmawiam po polsku i po ukraińsku.',
+  text: 'Jestem frontend developerem. Pracuję z Reactem, Next.js i TypeScriptem, a boty buduję w Node.js. Po godzinach tworzę muzykę, więc lubię, kiedy strona ma rytm. Rozmawiam po polsku i po ukraińsku.',
   chips: [
     'Polski i ukraiński',
     'React · Next.js · TypeScript',
     'Node.js · boty na Telegramie',
-    'Łódź',
   ],
   photoPlaceholder: '[Twoje zdjęcie]',
   photoAlt: 'Roman, twórca web z pomysłem',
@@ -406,7 +405,7 @@ export const contactForm = {
     },
     message: {
       label: 'Kilka słów o firmie',
-      placeholder: 'Np. salon fryzjerski w Łodzi, chcę zapisy przez stronę',
+      placeholder: 'Np. salon fryzjerski, chcę zapisy przez stronę',
       isRequired: false,
     },
   },
@@ -471,7 +470,7 @@ export const footer = {
     },
   ],
   copyright:
-    '© 2026 web z pomysłem — szybkie strony i boty na Telegramie dla małych firm z Łodzi.',
+    '© 2026 web z pomysłem — szybkie strony i boty na Telegramie dla małych firm.',
   // Сторінки cookies немає: сайт нічого не зберігає на пристрої (ст. 399 PKE).
   // Повернути посилання, якщо з'явиться аналітика, карти чи вбудоване відео.
   legalLinks: [

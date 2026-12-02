@@ -15,12 +15,12 @@ const structuredData = {
   description: meta.description,
   url: SITE_URL,
   email,
+  // Без міста: працюю на всю Польщу, тож вказуємо лише країну.
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Łódź',
     addressCountry: 'PL',
   },
-  areaServed: { '@type': 'City', name: 'Łódź' },
+  areaServed: { '@type': 'Country', name: 'Polska' },
   knowsLanguage: ['pl', 'uk'],
 };
 
