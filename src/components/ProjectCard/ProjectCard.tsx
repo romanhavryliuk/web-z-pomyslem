@@ -11,7 +11,7 @@ type ProjectCardProps = {
 export const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
     <article className={css.card}>
-      <ProjectThumb projectId={project.id} />
+      <ProjectThumb screenshot={project.screenshot} />
       <div className={css.body}>
         <p className={css.type}>{project.type}</p>
         <h3 className={css.title}>{project.title}</h3>

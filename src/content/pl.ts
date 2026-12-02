@@ -193,6 +193,10 @@ export const projects = [
     href: 'https://cosmogram-front.vercel.app',
     linkLabel: 'Zobacz projekt →',
     ariaLabel: 'Zobacz projekt Cosmogram',
+    screenshot: {
+      src: '/images/projects/cosmogram.webp',
+      alt: 'Strona główna Cosmogram: nagłówek o mapie nieba w chwili urodzenia i koło zodiaku',
+    },
   },
   {
     id: 'mindterms',
@@ -200,9 +204,14 @@ export const projects = [
     title: 'mindterms',
     description:
       '48 pojęć psychologicznych wyjaśnionych prostym językiem — po polsku, ukraińsku i angielsku.',
-    href: 'https://mindterms.vercel.app',
+    // Одразу польська версія: без /pl сайт перенаправляє на українську.
+    href: 'https://mindterms.vercel.app/pl',
     linkLabel: 'Zobacz projekt →',
     ariaLabel: 'Zobacz projekt mindterms',
+    screenshot: {
+      src: '/images/projects/mindterms.webp',
+      alt: 'Strona główna mindterms po polsku: „Zrozumieć słowa. Dostrzec różnicę.”',
+    },
   },
   {
     id: 'pixasearch',
@@ -212,6 +221,10 @@ export const projects = [
     href: 'https://pixa-search-ruddy.vercel.app',
     linkLabel: 'Zobacz projekt →',
     ariaLabel: 'Zobacz projekt PixaSearch',
+    screenshot: {
+      src: '/images/projects/pixasearch.webp',
+      alt: 'Strona główna PixaSearch z wyszukiwarką zdjęć i filmów',
+    },
   },
   {
     id: 'getmatch',
@@ -222,6 +235,8 @@ export const projects = [
     href: 'https://t.me/getmatch_ua_bot',
     linkLabel: 'Otwórz bota →',
     ariaLabel: 'Otwórz bota GetMatch UA',
+    // У бота немає сторінки для скріна — лишається ілюстрація чату.
+    screenshot: null,
   },
 ] as const;
 
