@@ -4,7 +4,7 @@
   flex-direction: column;
   gap: 22px;
   width: 100%;
-  padding: 40px 36px 36px;
+  padding: 32px 24px 28px;
   border-radius: 32px;
   background-color: var(--color-surface);
   box-shadow: var(--shadow-clay);
@@ -48,7 +48,7 @@
 
 /* Відступ справа, щоб на телефоні заголовок не залазив під ілюстрацію. */
 .title {
-  padding-right: 100px;
+  padding-right: 84px;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 21px;
@@ -123,6 +123,17 @@
 
 .highlighted .link {
   color: var(--color-choco);
+}
+
+/* Вужчі відступи вище — лише для екранів <375, де інакше картка не влазить. */
+@media screen and (min-width: 375px) {
+  .card {
+    padding: 40px 36px 36px;
+  }
+
+  .title {
+    padding-right: 100px;
+  }
 }
 
 @media screen and (min-width: 768px) {

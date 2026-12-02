@@ -29,10 +29,15 @@ const readValues = (formData: FormData): ContactFormValues => ({
   message: readString(formData, 'message'),
 });
 
+// x-real-ip Vercel ставить сам — клієнт його не підмінить; x-forwarded-for — запасний варіант поза Vercel.
 const getClientKey = async () => {
   const requestHeaders = await headers();
-  const forwardedFor = requestHeaders.get('x-forwarded-for');
-  return forwardedFor?.split(',')[0]?.trim() || UNKNOWN_CLIENT;
+  const realIp = requestHeaders.get('x-real-ip')?.trim();
+  const forwardedFor = requestHeaders
+    .get('x-forwarded-for')
+    ?.split(',')[0]
+    ?.trim();
+  return realIp || forwardedFor || UNKNOWN_CLIENT;
 };
 
 export async function sendContact(

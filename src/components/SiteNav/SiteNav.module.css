@@ -142,7 +142,9 @@
     display: none;
   }
 
-  .panel {
+  /* .isOpen теж: інакше меню, відкрите на телефоні, лишається карткою після повороту в landscape. */
+  .panel,
+  .panel.isOpen {
     display: contents;
   }
 

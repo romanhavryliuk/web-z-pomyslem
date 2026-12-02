@@ -31,7 +31,9 @@ export const contactSchema = z.object({
     .refine((value) => isEmail(value) || isPhone(value), {
       error: messages.contactInvalid,
     }),
-  services: z.array(z.string().refine(isKnownService)),
+  services: z
+    .array(z.string().refine(isKnownService))
+    .max(contactForm.fields.services.options.length),
   message: z.string().trim().max(CONTACT_LIMITS.message),
 });
 

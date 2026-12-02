@@ -20,8 +20,11 @@ export const checkRateLimit = (key: string, now = Date.now()) => {
     return false;
   }
 
+  // Викидаємо найстаріший ключ (Map зберігає порядок вставки), а не всі:
+  // clear() дозволяв скинути ліміт для всіх, надіславши запити з багатьох адрес.
   if (!hits.has(key) && hits.size >= MAX_TRACKED_KEYS) {
-    hits.clear();
+    const oldestKey = hits.keys().next().value;
+    if (oldestKey !== undefined) hits.delete(oldestKey);
   }
 
   hits.set(key, [...recent, now]);

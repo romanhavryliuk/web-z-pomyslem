@@ -1,6 +1,7 @@
 'use client';
 
-import { useActionState } from 'react';
+import Link from 'next/link';
+import { useActionState, useEffect, useRef } from 'react';
 import { sendContact } from '@/actions/sendContact';
 import { contactForm } from '@/content/pl';
 import { Button } from '@/components/Button';
@@ -36,6 +37,16 @@ export const ContactForm = () => {
     INITIAL_CONTACT_STATE,
   );
   const { values, fieldErrors } = state;
+  const nameRef = useRef<HTMLInputElement>(null);
+  const contactRef = useRef<HTMLInputElement>(null);
+
+  // Після серверної валідації фокус — на перше поле з помилкою, щоб її одразу почули й побачили.
+  useEffect(() => {
+    if (state.status !== 'invalid') return;
+    const firstInvalid = state.fieldErrors.name ? nameRef : contactRef;
+    firstInvalid.current?.focus();
+  }, [state]);
+
   const isAlert = state.status === 'error' || state.status === 'rateLimited';
   const isSuccess = state.status === 'success';
 
@@ -48,62 +59,70 @@ export const ContactForm = () => {
     .join(' ');
 
   return (
+    // noValidate: інакше порожні поля підсвічує браузер своєю мовою, а не польськими текстами з сервера.
     <form
       aria-label={contactForm.ariaLabel}
       className={css.form}
       action={formAction}
+      noValidate
     >
       <div className={css.row}>
-        <label htmlFor="contact-name" className={css.label}>
-          <span>
-            {fields.name.label}
-            <span aria-hidden="true"> *</span>
-          </span>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            required
-            maxLength={CONTACT_LIMITS.name}
-            autoComplete="given-name"
-            placeholder={fields.name.placeholder}
-            defaultValue={values.name}
-            aria-invalid={Boolean(fieldErrors.name)}
-            aria-describedby={fieldErrors.name ? NAME_ERROR_ID : undefined}
-            className={css.input}
-          />
+        <div className={css.field}>
+          <label htmlFor="contact-name" className={css.label}>
+            <span>
+              {fields.name.label}
+              <span aria-hidden="true"> *</span>
+            </span>
+            <input
+              ref={nameRef}
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              maxLength={CONTACT_LIMITS.name}
+              autoComplete="given-name"
+              placeholder={fields.name.placeholder}
+              defaultValue={values.name}
+              aria-invalid={Boolean(fieldErrors.name)}
+              aria-describedby={fieldErrors.name ? NAME_ERROR_ID : undefined}
+              className={css.input}
+            />
+          </label>
           {fieldErrors.name && (
             <span id={NAME_ERROR_ID} className={css.fieldError}>
               {fieldErrors.name}
             </span>
           )}
-        </label>
-        <label htmlFor="contact-contact" className={css.label}>
-          <span>
-            {fields.contact.label}
-            <span aria-hidden="true"> *</span>
-          </span>
-          <input
-            id="contact-contact"
-            name="contact"
-            type="text"
-            required
-            maxLength={CONTACT_LIMITS.contact}
-            autoComplete="email"
-            placeholder={fields.contact.placeholder}
-            defaultValue={values.contact}
-            aria-invalid={Boolean(fieldErrors.contact)}
-            aria-describedby={
-              fieldErrors.contact ? CONTACT_ERROR_ID : undefined
-            }
-            className={css.input}
-          />
+        </div>
+        <div className={css.field}>
+          <label htmlFor="contact-contact" className={css.label}>
+            <span>
+              {fields.contact.label}
+              <span aria-hidden="true"> *</span>
+            </span>
+            {/* Без autoComplete="email": поле приймає й телефон. */}
+            <input
+              ref={contactRef}
+              id="contact-contact"
+              name="contact"
+              type="text"
+              required
+              maxLength={CONTACT_LIMITS.contact}
+              placeholder={fields.contact.placeholder}
+              defaultValue={values.contact}
+              aria-invalid={Boolean(fieldErrors.contact)}
+              aria-describedby={
+                fieldErrors.contact ? CONTACT_ERROR_ID : undefined
+              }
+              className={css.input}
+            />
+          </label>
           {fieldErrors.contact && (
             <span id={CONTACT_ERROR_ID} className={css.fieldError}>
               {fieldErrors.contact}
             </span>
           )}
-        </label>
+        </div>
       </div>
 
       <fieldset className={css.fieldset}>
@@ -157,9 +176,9 @@ export const ContactForm = () => {
 
       <p className={css.consent}>
         {consent.before}
-        <a href={consent.href} className={css.consentLink}>
+        <Link href={consent.href} className={css.consentLink}>
           {consent.linkLabel}
-        </a>
+        </Link>
         {consent.after}
       </p>
 

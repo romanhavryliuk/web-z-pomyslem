@@ -388,7 +388,8 @@ export const contactForm = {
     },
     contact: {
       label: 'E-mail lub telefon',
-      placeholder: 'Jak mogę odpowiedzieć?',
+      // Короткий приклад: довша фраза обрізалась у полі на 1440.
+      placeholder: 'np. anna@firma.pl',
       isRequired: true,
     },
     services: {
@@ -478,6 +479,15 @@ export const footer = {
 } as const;
 
 // Сторінка /polityka-prywatnosci (RODO, ст. 13).
+// Сторінка 404 (src/app/not-found.tsx). Потребує вичитки носієм.
+export const notFound = {
+  metaTitle: 'Nie znaleziono strony — web z pomysłem',
+  code: '404',
+  title: 'Tej strony nie ma',
+  text: 'Adres mógł się zmienić albo zawiera literówkę. Wszystko, co ważne, znajdziesz na stronie głównej.',
+  homeLink: { label: '← Wróć na stronę główną', href: '/' },
+} as const;
+
 // Заглушки в [дужках] Роман заповнює сам. Текст — не юридична консультація:
 // перед запуском варто дати вичитати юристу й носію мови.
 // Перевіряти при змінах: нові сервіси (аналітика, CRM), cookies, інший хостинг.

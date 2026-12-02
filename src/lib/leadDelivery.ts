@@ -9,6 +9,9 @@ const REQUEST_TIMEOUT_MS = 8000;
 const EMAIL_SUBJECT_PREFIX = 'Nowe zapytanie ze strony';
 const EMPTY_VALUE = '—';
 
+// Ім'я йде в тему листа: переноси рядків і таби там не потрібні (і можуть зламати заголовок).
+const toSingleLine = (value: string) => value.replace(/[\r\n\t]+/g, ' ');
+
 // Текст сповіщення — для Романа, тому українською.
 const formatLead = (lead: ContactLead) => {
   const serviceLabels = contactForm.fields.services.options
@@ -82,7 +85,7 @@ const getEmailChannel = (): Channel | null => {
         {
           from,
           to,
-          subject: `${EMAIL_SUBJECT_PREFIX}: ${lead.name}`,
+          subject: `${EMAIL_SUBJECT_PREFIX}: ${toSingleLine(lead.name)}`,
           text: formatLead(lead),
           // Якщо клієнт залишив e-mail — «Відповісти» в пошті піде одразу йому.
           ...(isContactEmail(lead.contact) && { reply_to: lead.contact }),
