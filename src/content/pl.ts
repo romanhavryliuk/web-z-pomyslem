@@ -545,6 +545,14 @@ export const notFound = {
   homeLink: { label: '← Wróć na stronę główną', href: '/' },
 } as const;
 
+// Сторінка неочікуваної помилки (app/error.tsx) — той самий макет, що й 404.
+export const errorPage = {
+  code: 'Ups',
+  title: 'Coś poszło nie tak',
+  text: 'Strona nie załadowała się poprawnie. Spróbuj ponownie albo napisz do mnie na WhatsApp lub e-mail — odpowiem do 24 h w dni robocze.',
+  retryLabel: 'Spróbuj ponownie',
+} as const;
+
 // Заглушки в [дужках] Роман заповнює сам. Текст — не юридична консультація:
 // перед запуском варто дати вичитати юристу й носію мови.
 // Перевіряти при змінах: нові сервіси (аналітика, CRM), cookies, інший хостинг.

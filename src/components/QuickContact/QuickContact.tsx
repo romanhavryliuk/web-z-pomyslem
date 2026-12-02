@@ -16,7 +16,8 @@ const CHANNEL_CLASS: Record<string, string> = {
 };
 
 // Плаваюча кнопка-бульбашка з меню каналів.
-// Ховається, коли на екрані секція «Kontakt»: там ті самі канали, і кнопка не перекриває форму.
+// Ховається, коли на екрані секція «Kontakt» або футер: там ті самі канали,
+// і кнопка не перекриває форму чи копірайт унизу сторінки.
 export const QuickContact = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
@@ -24,18 +25,30 @@ export const QuickContact = () => {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const contactSection = document.getElementById(contact.id);
-    if (!contactSection) return;
+    const targets = [
+      document.getElementById(contact.id),
+      document.querySelector('footer'),
+    ].filter((target): target is HTMLElement => target !== null);
+    if (targets.length === 0) return;
 
-    // Нижній відступ: кнопка зникає, коли секція займе помітну частину екрана, а не з першого пікселя.
+    const visibleTargets = new Set<Element>();
+    // Нижній відступ: кнопка зникає, коли блок займе помітну частину екрана, а не з першого пікселя.
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsHidden(entry.isIntersecting);
-        if (entry.isIntersecting) setIsOpen(false);
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleTargets.add(entry.target);
+          } else {
+            visibleTargets.delete(entry.target);
+          }
+        }
+        const shouldHide = visibleTargets.size > 0;
+        setIsHidden(shouldHide);
+        if (shouldHide) setIsOpen(false);
       },
       { rootMargin: HIDE_ROOT_MARGIN },
     );
-    observer.observe(contactSection);
+    targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
 

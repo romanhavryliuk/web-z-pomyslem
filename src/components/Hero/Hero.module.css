@@ -52,9 +52,13 @@
   font-family: var(--font-display);
   font-weight: 700;
 }
-/* Назва послуги не відривається від ціни — рядок переноситься лише після «·». */
-.priceItem {
-  white-space: nowrap;
+/* Назва послуги не відривається від ціни — рядок переноситься лише після «·».
+   Лише з 375: на 320 «Landing page / wizytówka od 800 zł» (≈300px) ширша за колонку
+   й давала горизонтальний скрол. */
+@media screen and (min-width: 375px) {
+  .priceItem {
+    white-space: nowrap;
+  }
 }
 .actions {
   display: flex;
