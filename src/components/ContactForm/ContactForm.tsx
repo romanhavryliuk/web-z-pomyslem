@@ -40,6 +40,7 @@ export const ContactForm = () => {
   const { values, fieldErrors } = state;
   const nameRef = useRef<HTMLInputElement>(null);
   const contactRef = useRef<HTMLInputElement>(null);
+  const statusRef = useRef<HTMLParagraphElement>(null);
   const fillTimeRef = useRef<HTMLInputElement>(null);
   const startedAtRef = useRef<number | null>(null);
 
@@ -65,6 +66,13 @@ export const ContactForm = () => {
     if (state.status !== 'invalid') return;
     const firstInvalid = state.fieldErrors.name ? nameRef : contactRef;
     firstInvalid.current?.focus();
+  }, [state]);
+
+  // На час відправки кнопка disabled, і браузер скидає фокус на body: з клавіатури
+  // людина опинилась би на початку сторінки. Повертаємо фокус на повідомлення про результат.
+  useEffect(() => {
+    if (state.status === 'idle' || state.status === 'invalid') return;
+    if (document.activeElement === document.body) statusRef.current?.focus();
   }, [state]);
 
   const isAlert = state.status === 'error' || state.status === 'rateLimited';
@@ -212,7 +220,7 @@ export const ContactForm = () => {
       >
         {isPending ? messages.sending : contactForm.submit}
       </Button>
-      <p role="status" className={noteClass}>
+      <p ref={statusRef} role="status" tabIndex={-1} className={noteClass}>
         {getStatusText(state, isPending)}
       </p>
     </form>

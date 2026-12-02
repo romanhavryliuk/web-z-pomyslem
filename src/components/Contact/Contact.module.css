@@ -20,9 +20,9 @@
 .title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 30px;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  font-size: var(--h2-size);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
 }
 
 .text {
@@ -103,9 +103,5 @@
   /* Колонка поруч із формою вузька: у дві колонки e-mail рветься посередині. */
   .channels {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .title {
-    font-size: 50px;
   }
 }

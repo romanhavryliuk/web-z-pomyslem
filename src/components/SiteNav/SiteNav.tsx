@@ -5,6 +5,8 @@ import { nav } from '@/content/pl';
 import css from './SiteNav.module.css';
 
 const PANEL_ID = 'site-menu';
+// Має збігатися з брейкпоінтом у SiteNav.module.css, де бургер ховається.
+const DESKTOP_NAV_QUERY = '(min-width: 768px)';
 
 // Кнопка-бургер і панель меню. З 768 панель стає частиною сітки шапки, кнопка ховається.
 // CTA в шапці свідомо немає: «Wyceń projekt» є в hero і в кожній картці послуг.
@@ -30,11 +32,19 @@ export const SiteNav = () => {
       if (!isInside) setIsOpen(false);
     };
 
+    // З 768 бургер зникає; без цього після звуження вікна меню знову було б розкрите.
+    const desktopNav = window.matchMedia(DESKTOP_NAV_QUERY);
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsOpen(false);
+    };
+
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('pointerdown', handlePointerDown);
+    desktopNav.addEventListener('change', handleBreakpointChange);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('pointerdown', handlePointerDown);
+      desktopNav.removeEventListener('change', handleBreakpointChange);
     };
   }, [isOpen]);
 

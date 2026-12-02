@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Onest, Unbounded } from 'next/font/google';
+import { Fraunces, Onest } from 'next/font/google';
 import { meta, nav } from '@/content/pl';
 import { SITE_LOCALE, SITE_URL } from '@/lib/site';
 import './globals.css';
@@ -13,10 +13,14 @@ const onest = Onest({
   variable: '--font-onest',
 });
 
-const unbounded = Unbounded({
+// Варіативний серифний шрифт заголовків. SOFT — «м'якість» засічок (тепліший вигляд).
+// Вісь opsz свідомо не підключаємо: вона подвоює вагу файлів (~505 → ~264 КБ),
+// а на заголовках різниця ледь помітна. Курсив — для акценту в H1.
+const fraunces = Fraunces({
   subsets: ['latin', 'latin-ext'],
-  weight: ['500', '700'],
-  variable: '--font-unbounded',
+  style: ['normal', 'italic'],
+  axes: ['SOFT'],
+  variable: '--font-fraunces',
 });
 
 export const metadata: Metadata = {
@@ -36,7 +40,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="pl" className={`${onest.variable} ${unbounded.variable}`}>
+    <html lang="pl" className={`${onest.variable} ${fraunces.variable}`}>
       <body>
         <a href="#tresc" className="skip-link">
           {meta.skipLink}

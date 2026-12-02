@@ -41,7 +41,7 @@ export const hero = {
   title: {
     before: 'Strony internetowe ',
     highlight: 'z pomysłem',
-    after: ', nie z szablonu.',
+    after: ', nie z szablonu.',
   },
   subtitle:
     'Projektuję i koduję szybkie strony, wizytówki i boty na Telegramie. Rozmawiasz bezpośrednio z osobą, która pisze kod, a cenę znasz przed startem.',
@@ -64,24 +64,24 @@ export const trustBar = {
     { id: 'reply', text: 'Odpowiadam do 24 h w dni robocze' },
     { id: 'deposit', text: 'Na start tylko 30% zaliczki' },
     { id: 'ownership', text: 'Domena na Twoje dane, kod na własność' },
-    { id: 'speed', text: 'Cel: PageSpeed 90+ na telefonie' },
+    { id: 'speed', text: 'Szybko otwiera się na telefonie' },
     { id: 'languages', text: 'Po polsku i po ukraińsku' },
   ],
 } as const;
 
 export const servicesSection = {
   id: 'uslugi',
-  eyebrow: '01 — Usługi i ceny',
+  eyebrow: 'Usługi i ceny',
   title: 'Co mogę dla Ciebie zrobić',
   lead: 'Cztery usługi z ceną „od” podaną z góry. To kwoty końcowe, bez ukrytych dopłat. Dokładną sumę zapisujemy w wycenie, zanim cokolwiek zapłacisz.',
   forWhomLabel: 'Dla kogo:',
   // Дату оновлювати разом із цінами.
   pricesUpdated: 'Ceny aktualne na grudzień 2026.',
   notIncluded:
-    'Poza ceną: domena (zwykle 50–⁠100 zł rocznie) oraz płatne zdjęcia czy wtyczki, jeśli będą potrzebne. Ich koszt zawsze podaję w wycenie.',
+    'Poza ceną: domena (zwykle 50–⁠100 zł rocznie) i hosting do wyboru: darmowy (Cloudflare lub Netlify, 0 zł) albo polski, jeśli wolisz (zwykle 100–⁠300 zł rocznie). Płatne zdjęcia czy wtyczki — tylko jeśli będą potrzebne. Ich koszt zawsze podaję w wycenie.',
   firstClients: {
-    title: '−30% dla pierwszych 3 klientów.',
-    text: 'W zamian za szczerą opinię i zgodę na pokazanie projektu jako case study.',
+    title: 'Program na start: 3 miejsca z rabatem −30%.',
+    text: 'Buduję portfolio z prawdziwymi firmami. W zamian za rabat proszę o szczerą opinię i zgodę na pokazanie Twojej strony jako przykładu.',
   },
 } as const;
 
@@ -123,7 +123,7 @@ export const services = [
       'Masz już stronę, ale wolno się ładuje albo źle wygląda na telefonie.',
     forWhom: 'firma ze stroną sprzed lat, która nie przynosi zapytań.',
     includes: [
-      'Wynik PageSpeed przed i po',
+      'Pomiar szybkości strony przed i po',
       'Nowy wygląd, Twoje dotychczasowe treści',
       'Przekierowania starych adresów',
     ],
@@ -156,7 +156,7 @@ export const care = {
 
 export const projectsSection = {
   id: 'projekty',
-  eyebrow: '02 — Projekty',
+  eyebrow: 'Projekty',
   title: 'Projekty, które możesz kliknąć',
   lead: 'Projekt pokazowy dla fikcyjnej firmy usługowej — tak może wyglądać Twoja strona. Niżej kilka moich aplikacji. Wszystkie działają, sprawdź je na telefonie.',
   otherTitle: 'Inne moje projekty',
@@ -169,14 +169,9 @@ export const featuredProject = {
   lead: 'Landing page usługi prania kanap z dojazdem do klienta.',
   description:
     'Kompletna strona: wygodna na telefonie, szybko się ładuje, ma jasną ofertę i formularz zapytania (w trybie demo). Tak może wyglądać Twoja.',
-  tech: ['HTML · CSS · JavaScript', 'Vite', 'GitHub Pages'],
   demo: {
     label: 'Zobacz demo →',
     href: 'https://romanhavryliuk.github.io/od-nowa/',
-  },
-  code: {
-    label: 'Kod na GitHubie',
-    href: 'https://github.com/romanhavryliuk/od-nowa',
   },
   // Скріни першого екрана демо: 1440×900 і 375×812.
   screens: {
@@ -199,10 +194,18 @@ export const featuredProject = {
     {
       id: 'weight',
       value: '340 KB',
-      label: 'waży cała strona na telefonie',
+      label: 'cała strona — lżejsza niż jedno zdjęcie z telefonu',
     },
-    { id: 'js', value: '2 KB', label: 'JavaScriptu, reszta to HTML i CSS' },
-    { id: 'tracking', value: '0', label: 'cookies i zewnętrznych skryptów' },
+    {
+      id: 'js',
+      value: '2 KB',
+      label: 'skryptów — działa płynnie nawet na starszym telefonie',
+    },
+    {
+      id: 'tracking',
+      value: '0',
+      label: 'cookies — bez okienka zgody na wejściu',
+    },
   ],
 } as const;
 
@@ -212,7 +215,7 @@ export const projects = [
     type: 'Aplikacja',
     title: 'Cosmogram',
     description:
-      'Aplikacja astrologiczna w 3 językach. Next.js, Express, MongoDB.',
+      'Aplikacja astrologiczna w 3 językach, z kontami użytkowników.',
     href: 'https://cosmogram-front.vercel.app',
     linkLabel: 'Zobacz projekt →',
     ariaLabel: 'Zobacz projekt Cosmogram',
@@ -240,7 +243,7 @@ export const projects = [
     id: 'pixasearch',
     type: 'Projekt zespołowy',
     title: 'PixaSearch',
-    description: 'Wyszukiwarka zdjęć w Next.js, zbudowana w zespole.',
+    description: 'Wyszukiwarka zdjęć, zbudowana w zespole.',
     href: 'https://pixa-search-ruddy.vercel.app',
     linkLabel: 'Zobacz projekt →',
     ariaLabel: 'Zobacz projekt PixaSearch',
@@ -253,14 +256,14 @@ export const projects = [
 
 export const audit = {
   title: 'Masz już stronę?',
-  text: 'Sprawdzę ją za darmo i wyślę Ci 3 konkretne rzeczy do poprawy razem z wynikiem PageSpeed. Bez zobowiązań.',
+  text: 'Sprawdzę ją za darmo i wyślę Ci 3 konkretne rzeczy do poprawy razem z pomiarem szybkości. Bez zobowiązań.',
   // Поки веде лише до форми; автоматичне відмічання «Mini-audyt» — окрема задача.
   cta: { label: 'Poproś o mini-audyt', href: '#kontakt' },
 } as const;
 
 export const processSection = {
   id: 'proces',
-  eyebrow: '03 — Jak pracuję',
+  eyebrow: 'Jak pracuję',
   title: 'Od rozmowy do publikacji w 4 krokach',
   lead: 'Łączny czas podaję w wycenie: landing zwykle 7–⁠14 dni, strona firmowa 2–⁠4 tygodnie.',
   steps: [
@@ -293,12 +296,12 @@ export const processSection = {
 
 export const about = {
   id: 'o-mnie',
-  eyebrow: '04 — O mnie',
+  eyebrow: 'O mnie',
   title: 'Cześć, jestem Roman',
   // Для структурованих даних (JSON-LD), на сторінці не показуються.
   fullName: 'Roman Havryliuk',
   jobTitle: 'Frontend developer',
-  text: 'Jestem frontend developerem. Pracuję z Reactem, Next.js i TypeScriptem, a boty buduję w Node.js. Po godzinach tworzę muzykę, więc lubię, kiedy strona ma rytm. Rozmawiam po polsku i po ukraińsku. Biorę 1–⁠2 projekty miesięcznie, żeby każdy dostał moją pełną uwagę.',
+  text: 'Jestem frontend developerem: robię strony i boty dla małych firm. Rozmawiam po polsku i po ukraińsku. Prowadzę jeden projekt naraz, żeby dostał moją pełną uwagę.',
   chips: [
     'Polski i ukraiński',
     'React · Next.js · TypeScript',
@@ -316,7 +319,7 @@ export const about = {
 
 export const faqSection = {
   id: 'faq',
-  eyebrow: '05 — FAQ',
+  eyebrow: 'FAQ',
   title: 'Częste pytania',
 } as const;
 
@@ -367,8 +370,8 @@ export const faq = [
 
 export const contact = {
   id: 'kontakt',
-  // 1–2, а не більше: ліміт działalności nierejestrowanej — 10 813,50 zł доходу на квартал (2026).
-  status: 'Przyjmuję zapytania · 1–⁠2 projekty miesięcznie',
+  // Один проєкт за раз: якість + ліміт działalności nierejestrowanej — 10 813,50 zł доходу на квартал (2026).
+  status: 'Przyjmuję zapytania · 1 projekt naraz',
   title: 'Bezpłatna wycena albo mini-audyt Twojej strony',
   text: 'Napisz kilka słów o firmie. Odpowiem do 24 h w dni robocze z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
   // Заглушки в [дужках] Роман заповнює сам.
@@ -543,6 +546,14 @@ export const notFound = {
   title: 'Tej strony nie ma',
   text: 'Adres mógł się zmienić albo zawiera literówkę. Wszystko, co ważne, znajdziesz na stronie głównej.',
   homeLink: { label: '← Wróć na stronę główną', href: '/' },
+} as const;
+
+// Сторінка неочікуваної помилки (app/error.tsx) — той самий макет, що й 404.
+export const errorPage = {
+  code: 'Ups',
+  title: 'Coś poszło nie tak',
+  text: 'Strona nie załadowała się poprawnie. Spróbuj ponownie albo napisz do mnie na WhatsApp lub e-mail — odpowiem do 24 h w dni robocze.',
+  retryLabel: 'Spróbuj ponownie',
 } as const;
 
 // Заглушки в [дужках] Роман заповнює сам. Текст — не юридична консультація:

@@ -28,13 +28,16 @@
 }
 .title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 38px;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  font-size: var(--h1-size);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
 }
+/* Один акцент на екран — курсив Fraunces замість жовтої плашки-маркера. */
 .marker {
-  box-shadow: inset 0 -0.3em 0 var(--color-butter);
+  color: var(--color-terra);
+  font-style: italic;
+  font-weight: 500;
 }
 .subtitle {
   max-width: 40ch;
@@ -50,11 +53,15 @@
 .priceValue {
   color: var(--color-choco);
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
 }
-/* Назва послуги не відривається від ціни — рядок переноситься лише після «·». */
-.priceItem {
-  white-space: nowrap;
+/* Назва послуги не відривається від ціни — рядок переноситься лише після «·».
+   Лише з 375: на 320 «Landing page / wizytówka od 800 zł» (≈300px) ширша за колонку
+   й давала горизонтальний скрол. */
+@media screen and (min-width: 375px) {
+  .priceItem {
+    white-space: nowrap;
+  }
 }
 .actions {
   display: flex;
@@ -102,9 +109,6 @@
   .content {
     gap: 24px;
   }
-  .title {
-    font-size: 44px;
-  }
   /* flex: none — кнопки не стискаються до двох рядків; якщо не влазять поруч, друга переходить на новий рядок. */
   .actions {
     flex-direction: row;
@@ -135,9 +139,6 @@
   }
   .eyebrow {
     font-size: 15px;
-  }
-  .title {
-    font-size: 68px;
   }
   .subtitle {
     font-size: 20px;
