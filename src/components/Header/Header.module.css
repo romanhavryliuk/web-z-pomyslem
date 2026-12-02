@@ -20,16 +20,14 @@
 
 @media screen and (min-width: 768px) {
   .inner {
-    gap: 4px 24px;
+    gap: 0 24px;
     padding-top: 14px;
-    padding-bottom: 4px;
+    padding-bottom: 14px;
   }
 }
 
 @media screen and (min-width: 1440px) {
   .inner {
-    grid-template-columns: auto 1fr auto;
-    gap: 0 40px;
     padding-top: 16px;
     padding-bottom: 16px;
   }

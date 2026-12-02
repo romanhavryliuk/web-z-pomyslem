@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { nav } from '@/content/pl';
-import { Button } from '@/components/Button';
 import css from './SiteNav.module.css';
 
 const PANEL_ID = 'site-menu';
 
 // Кнопка-бургер і панель меню. З 768 панель стає частиною сітки шапки, кнопка ховається.
+// CTA в шапці свідомо немає: «Wyceń projekt» є в hero і в кожній картці послуг.
 export const SiteNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -76,9 +76,6 @@ export const SiteNav = () => {
             ))}
           </ul>
         </nav>
-        <Button href={nav.cta.href} size="sm" className={css.cta}>
-          {nav.cta.label}
-        </Button>
       </div>
     </>
   );

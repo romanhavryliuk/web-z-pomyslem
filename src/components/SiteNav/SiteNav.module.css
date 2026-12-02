@@ -1,7 +1,7 @@
 /*
   Елементи цього компонента — клітинки сітки шапки (Header.module.css):
   до 768 — лого | бургер, панель випадає карткою під шапкою;
-  з 768 панель стає display: contents, і nav та CTA лягають у сітку як раніше.
+  з 768 панель стає display: contents, і nav лягає праворуч від лого в один рядок.
 */
 
 .toggle {
@@ -69,8 +69,7 @@
   left: 12px;
   display: none;
   flex-direction: column;
-  gap: 16px;
-  padding: 8px 20px 20px;
+  padding: 8px 20px;
   border-radius: 20px;
   background-color: var(--color-surface);
   box-shadow: var(--shadow-clay);
@@ -138,10 +137,6 @@
   }
 }
 
-.cta {
-  min-height: 48px;
-}
-
 @media screen and (min-width: 768px) {
   .toggle {
     display: none;
@@ -152,8 +147,8 @@
   }
 
   .nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .list {
@@ -170,28 +165,10 @@
     padding: 10px 0;
     font-size: 16px;
   }
-
-  .cta {
-    min-height: 44px;
-    grid-column: 2;
-    grid-row: 1;
-    padding: 12px 22px;
-    font-size: 16px;
-  }
 }
 
 @media screen and (min-width: 1440px) {
-  .nav {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-  }
-
   .list {
-    gap: 32px;
-  }
-
-  .cta {
-    grid-column: 3;
+    gap: 40px;
   }
 }
