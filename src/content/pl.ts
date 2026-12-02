@@ -155,14 +155,32 @@ export const featuredProject = {
     label: 'Kod na GitHubie',
     href: 'https://github.com/romanhavryliuk/od-nowa',
   },
-  imageAlt: 'Strona OD NOWA na komputerze i telefonie',
-  // Тексти декоративної мініатюри сайту OD NOWA (з макету).
-  mock: {
-    eyebrow: 'Pranie kanap z dojazdem · Łódź',
-    title: 'Twoja kanapa.',
-    button: 'Wyceń pranie',
-    features: ['U Ciebie w domu', 'Z uwagą na tkaninę', 'Bez zgadywania ceny'],
+  // Скріни першого екрана демо: 1440×900 і 375×812.
+  screens: {
+    desktop: {
+      src: '/images/projects/od-nowa-desktop.webp',
+      width: 1200,
+      height: 750,
+      alt: 'Strona OD NOWA na komputerze: hasło „Twoja kanapa. Jeszcze raz na świeżo.” na tle prania kanapy',
+    },
+    mobile: {
+      src: '/images/projects/od-nowa-mobile.webp',
+      width: 360,
+      height: 780,
+      alt: 'Ta sama strona na telefonie',
+    },
   },
+  // Цифри виміряні на демо 02.12.2026 (Chrome, без кешу). Оновити, якщо демо зміниться.
+  //   — нерозривний пробіл: число й «KB» не розриваються.
+  facts: [
+    {
+      id: 'weight',
+      value: '340 KB',
+      label: 'waży cała strona na telefonie',
+    },
+    { id: 'js', value: '2 KB', label: 'JavaScriptu, reszta to HTML i CSS' },
+    { id: 'tracking', value: '0', label: 'cookies i zewnętrznych skryptów' },
+  ],
 } as const;
 
 export const projects = [

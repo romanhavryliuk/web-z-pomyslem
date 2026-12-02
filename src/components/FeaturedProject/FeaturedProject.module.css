@@ -7,30 +7,25 @@
   color: var(--color-choco);
 }
 
-/* Кольори мініатюри — це бренд OD NOWA, тому вони локальні, а не з токенів сайту. */
-.mock {
+/* Кольори рамок — під бренд OD NOWA, тому вони локальні, а не з токенів сайту. */
+.showcase {
   --od-bg: #e9e4d6;
-  --od-page: #f3f1e9;
   --od-light: #fffef8;
-  --od-dark: #3a3c31;
   --od-darker: #272922;
-  --od-accent: #dfb239;
   --od-dot: #d4d5c9;
-  --od-muted: #e8e6da;
 
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  min-height: 320px;
-  padding: 24px;
+  padding: 24px 24px 36px;
   background-color: var(--od-bg);
 }
 
 .browser {
-  flex: 0 1 420px;
+  flex: 0 1 480px;
   overflow: hidden;
   border-radius: 14px;
-  background-color: var(--od-page);
+  background-color: var(--od-light);
   box-shadow: 0 30px 40px -24px rgb(42 33 28 / 0.45);
 }
 
@@ -50,111 +45,64 @@
   background-color: var(--od-dot);
 }
 
-.browserHero {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 26px 24px 30px;
-  background-color: var(--od-dark);
+.screen {
+  width: 100%;
+  height: auto;
 }
 
-.mockEyebrow {
-  color: var(--od-muted);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-}
-
-.mockTitle {
-  color: var(--od-light);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 30px;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.mockLine {
-  width: 70%;
-  height: 6px;
-  border-radius: 3px;
-  background-color: var(--od-light);
-  opacity: 0.6;
-}
-
-.mockButton {
-  align-self: flex-start;
-  margin-top: 6px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background-color: var(--od-accent);
-  color: var(--od-darker);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.browserFeatures {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding: 14px;
-  /* Телефон мокапа заходить на браузер на 48 px — місце, щоб не перекривав пункти. */
-  padding-right: 56px;
-}
-
-.mockFeature {
-  color: var(--od-darker);
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
+/* Телефон заходить на браузер, тому ширина й зсув — у відсотках від сцени. */
 .phone {
   flex: none;
-  width: 104px;
-  margin-bottom: -12px;
-  margin-left: -48px;
-  padding: 6px;
-  border-radius: 20px;
+  width: 26%;
+  max-width: 132px;
+  margin-bottom: -16px;
+  margin-left: -11%;
+  padding: 5px;
+  border-radius: 22px;
   background-color: var(--od-darker);
   box-shadow: 0 24px 32px -18px rgb(42 33 28 / 0.55);
 }
 
 .phoneScreen {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  height: 190px;
-  padding: 14px 10px;
-  border-radius: 15px;
-  background-color: var(--od-dark);
+  width: 100%;
+  height: auto;
+  border-radius: 17px;
 }
 
-.phoneTitle {
-  color: var(--od-light);
+.facts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* У розмітці підпис (dt) іде першим, як вимагає <dl>; візуально цифра — перша:
+   на телефоні зліва від підпису, з 768 — над ним. */
+.fact {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.factValue {
+  flex: none;
+  min-width: 104px;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.factLabel {
+  color: var(--color-muted);
   font-size: 14px;
-  line-height: 1;
-}
-
-.phoneLine {
-  width: 80%;
-  height: 4px;
-  border-radius: 2px;
-  background-color: var(--od-light);
-  opacity: 0.6;
-}
-
-.phoneLineShort {
-  width: 60%;
-}
-
-.phoneButton {
-  height: 18px;
-  margin-top: auto;
-  border-radius: 999px;
-  background-color: var(--od-accent);
+  line-height: 1.35;
 }
 
 .info {
@@ -212,8 +160,23 @@
 }
 
 @media screen and (min-width: 768px) {
-  .mock {
-    padding: 32px;
+  .showcase {
+    padding: 40px 40px 52px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fact {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .factValue {
+    min-width: 0;
+    font-size: 26px;
   }
 
   .info {
@@ -226,8 +189,9 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .mock {
-    padding: 48px;
+  .showcase {
+    align-items: center;
+    padding: 48px 40px;
   }
 
   .info {
