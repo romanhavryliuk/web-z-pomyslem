@@ -54,7 +54,6 @@ export const hero = {
   note: 'Odpowiadam do 24 h w dni robocze · wycena na piśmie gratis',
   imageAlt:
     'Duża żarówka w stylu retro ze świecącym żarnikiem, w mosiężnej oprawie na terakotowej podstawie',
-  mascotAlt: 'Żarówka — symbol pomysłu',
   visualCaption: 'Od pierwszej iskry do działającej strony.',
 } as const;
 
@@ -494,6 +493,7 @@ export const contactForm = {
 
 export const footer = {
   logoLines: ['web z', 'pomysłem'],
+  bulbLabel: 'Rozświetl pomysł',
   columns: [
     {
       id: 'uslugi',
