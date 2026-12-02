@@ -1,0 +1,176 @@
+/*
+  Елементи цього компонента — клітинки сітки шапки (Header.module.css):
+  до 768 — лого | бургер, панель випадає карткою під шапкою;
+  з 768 панель стає display: contents, і nav лягає праворуч від лого в один рядок.
+*/
+
+.toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  color: var(--color-choco);
+  cursor: pointer;
+}
+
+/* Три смужки: середня — сам елемент, верхня й нижня — псевдоелементи; у відкритому стані складаються в хрестик. */
+.bars,
+.bars::before,
+.bars::after {
+  width: 20px;
+  height: 2px;
+  display: block;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease);
+}
+
+.bars {
+  position: relative;
+}
+
+.bars::before,
+.bars::after {
+  position: absolute;
+  left: 0;
+  content: '';
+}
+
+.bars::before {
+  transform: translateY(-6px);
+}
+
+.bars::after {
+  transform: translateY(6px);
+}
+
+.toggle[aria-expanded='true'] .bars {
+  background-color: transparent;
+}
+
+.toggle[aria-expanded='true'] .bars::before {
+  transform: rotate(45deg);
+}
+
+.toggle[aria-expanded='true'] .bars::after {
+  transform: rotate(-45deg);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 12px;
+  left: 12px;
+  display: none;
+  flex-direction: column;
+  padding: 8px 20px;
+  border-radius: 20px;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-clay);
+}
+
+.panel.isOpen {
+  display: flex;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--motion-normal) var(--motion-ease),
+    transform var(--motion-normal) var(--motion-ease);
+}
+
+@starting-style {
+  .panel.isOpen {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.list li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.link {
+  min-height: 44px;
+  position: relative;
+  display: block;
+  padding: 12px 0;
+  color: var(--color-choco);
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link::after {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-terra);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .toggle {
+    display: none;
+  }
+
+  /* .isOpen теж: інакше меню, відкрите на телефоні, лишається карткою після повороту в landscape. */
+  .panel,
+  .panel.isOpen {
+    display: contents;
+  }
+
+  .nav {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .list {
+    flex-direction: row;
+    gap: 28px;
+    white-space: nowrap;
+  }
+
+  .list li + li {
+    border-top: none;
+  }
+
+  .link {
+    padding: 10px 0;
+    font-size: 16px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .list {
+    gap: 40px;
+  }
+}

@@ -22,13 +22,16 @@ export const Projects = () => {
           isDark
         />
         <FeaturedProject />
-        <ul className={css.grid} data-reveal>
-          {projects.map((project) => (
-            <li key={project.id} className={css.gridItem}>
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        <div className={css.other}>
+          <h3 className={css.otherTitle}>{projectsSection.otherTitle}</h3>
+          <ul className={css.grid} data-reveal>
+            {projects.map((project) => (
+              <li key={project.id} className={css.gridItem}>
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -2,46 +2,58 @@
 //   — нерозривний пробіл: ціни й «1–2 dni» не мають розриватися між рядками.
 // U+2060 (word joiner) після «–» у діапазонах: «2–4 tygodnie» не рветься на тире.
 
+// Контакти в одному місці: їх використовують контакти, футер, політика й плаваючі кнопки.
+const CONTACT_EMAIL = 'romanfest1221@gmail.com';
+const PHONE_DIGITS = '48535692022';
+const PHONE_DISPLAY = '+48 535 692 022';
+const TELEGRAM_HANDLE = 'krokis_r';
+const WHATSAPP_HREF = `https://wa.me/${PHONE_DIGITS}`;
+const TELEGRAM_HREF = `https://t.me/${TELEGRAM_HANDLE}`;
+const PHONE_HREF = `tel:+${PHONE_DIGITS}`;
+const EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
+
 export const meta = {
-  title: 'web z pomysłem — strony i boty dla małych firm w Łodzi',
+  title: 'Strony internetowe dla firm i specjalistów — web z pomysłem',
   description:
-    'Szybkie strony internetowe i boty na Telegramie dla małych firm z Łodzi. Stała cena przed startem.',
+    'Strony internetowe, wizytówki i boty na Telegramie dla firm i specjalistów. Zdalnie w całej Polsce. Stała cena przed startem, na start tylko 30% zaliczki.',
   skipLink: 'Przejdź do treści',
 } as const;
 
 export const nav = {
   logo: 'web z pomysłem',
   ariaLabel: 'Główna nawigacja',
+  // Назва кнопки не змінюється: стан «відкрито/закрито» передає aria-expanded.
+  menuLabel: 'Menu',
   links: [
-    { label: 'Usługi i ceny', href: '#uslugi' },
-    { label: 'Projekty', href: '#projekty' },
-    { label: 'Jak pracuję', href: '#proces' },
-    { label: 'FAQ', href: '#faq' },
+    // «/#…», а не «#…»: шапка є й на сторінці політики, звідки якір має вести на головну.
+    { label: 'Usługi i ceny', href: '/#uslugi' },
+    { label: 'Projekty', href: '/#projekty' },
+    { label: 'Jak pracuję', href: '/#proces' },
+    { label: 'FAQ', href: '/#faq' },
   ],
-  cta: { label: 'Wyceń projekt', href: '#kontakt' },
 } as const;
 
 export const hero = {
-  eyebrow: 'Strony i boty dla małych firm · Łódź',
+  eyebrow: 'Dla firm i specjalistów · zdalnie w całej Polsce',
   // Фрагмент highlight має жовтий маркер, тому H1 розбитий на частини.
   // Після односкладового «z» — нерозривний пробіл: «z pomysłem» не рветься.
+  // «Strony internetowe» — основний пошуковий запит, тому він у H1.
   title: {
-    before: 'Strony ',
+    before: 'Strony internetowe ',
     highlight: 'z pomysłem',
     after: ', nie z szablonu.',
   },
   subtitle:
-    'Projektuję i koduję szybkie strony oraz boty na Telegramie. Rozmawiasz bezpośrednio z osobą, która pisze kod, a cenę znasz przed startem.',
+    'Projektuję i koduję szybkie strony, wizytówki i boty na Telegramie. Rozmawiasz bezpośrednio z osobą, która pisze kod, a cenę znasz przed startem.',
   // Назви й ціни беруться з services за id — щоб ціна в hero не розійшлася з картками.
   // Перед «·» — нерозривний пробіл: новий рядок не почнеться з крапки.
   priceServiceIds: ['landing', 'firmowa'],
   priceSeparator: ' · ',
   primaryCta: { label: 'Wyceń projekt →', href: '#kontakt' },
   secondaryCta: { label: 'Zobacz projekty ↓', href: '#projekty' },
-  note: 'Bezpłatna wycena na piśmie w 1–⁠2 dni robocze',
+  note: 'Odpowiadam do 24 h w dni robocze · wycena na piśmie gratis',
   imageAlt:
     'Duża żarówka w stylu retro ze świecącym żarnikiem, w mosiężnej oprawie na terakotowej podstawie',
-  mascotAlt: 'Żarówka — symbol pomysłu',
   visualCaption: 'Od pierwszej iskry do działającej strony.',
 } as const;
 
@@ -49,7 +61,8 @@ export const trustBar = {
   ariaLabel: 'Co obiecuję',
   items: [
     { id: 'price', text: 'Stała cena na piśmie' },
-    { id: 'reply', text: 'Odpowiadam w 1–⁠2 dni robocze' },
+    { id: 'reply', text: 'Odpowiadam do 24 h w dni robocze' },
+    { id: 'deposit', text: 'Na start tylko 30% zaliczki' },
     { id: 'ownership', text: 'Domena na Twoje dane, kod na własność' },
     { id: 'speed', text: 'Cel: PageSpeed 90+ na telefonie' },
     { id: 'languages', text: 'Po polsku i po ukraińsku' },
@@ -60,17 +73,26 @@ export const servicesSection = {
   id: 'uslugi',
   eyebrow: '01 — Usługi i ceny',
   title: 'Co mogę dla Ciebie zrobić',
-  lead: 'Cztery usługi z ceną „od” podaną z góry. Dokładną kwotę zapisujemy w wycenie, zanim cokolwiek zapłacisz.',
+  lead: 'Cztery usługi z ceną „od” podaną z góry. To kwoty końcowe, bez ukrytych dopłat. Dokładną sumę zapisujemy w wycenie, zanim cokolwiek zapłacisz.',
   forWhomLabel: 'Dla kogo:',
+  // Дату оновлювати разом із цінами.
+  pricesUpdated: 'Ceny aktualne na grudzień 2026.',
+  notIncluded:
+    'Poza ceną: domena (zwykle 50–⁠100 zł rocznie) oraz płatne zdjęcia czy wtyczki, jeśli będą potrzebne. Ich koszt zawsze podaję w wycenie.',
+  firstClients: {
+    title: '−30% dla pierwszych 3 klientów.',
+    text: 'W zamian za szczerą opinię i zgodę na pokazanie projektu jako case study.',
+  },
 } as const;
 
 // id збігаються з id опцій поля «Czego potrzebujesz?» у contactForm.fields.services.
 export const services = [
   {
     id: 'landing',
-    title: 'Landing page',
+    title: 'Landing page / wizytówka',
     promise: 'Jedna strona, jeden cel: zapytania od klientów.',
-    forWhom: 'nowa firma, kampania albo jedna usługa do wypromowania.',
+    forWhom:
+      'specjalista (np. trener, psycholog, fotograf), nowa firma albo jedna usługa do wypromowania.',
     includes: [
       'Układ i treść nastawione na jedno działanie: telefon, formularz, zapis',
       'Wersja mobilna i podstawowe SEO',
@@ -84,7 +106,7 @@ export const services = [
     id: 'firmowa',
     title: 'Strona firmowa',
     promise: 'Klient znajdzie odpowiedź, zanim do Ciebie zadzwoni.',
-    forWhom: 'firma usługowa, która chce być widoczna w Łodzi i okolicach.',
+    forWhom: 'firma usługowa lub gabinet, które chcą być widoczne w swojej okolicy.',
     includes: [
       'Do 6 podstron i formularz',
       'Mapa, lokalne SEO i pomoc z profilem firmy w Google',
@@ -114,7 +136,7 @@ export const services = [
     title: 'Boty na Telegramie',
     promise: 'Odpowiada klientom, kiedy Ty pracujesz.',
     forWhom:
-      'salony, warsztaty i sklepy, które przyjmują zapisy na czacie, np. z klientami z Ukrainy.',
+      'salony, gabinety, warsztaty i sklepy, które przyjmują zapisy na czacie, np. z klientami z Ukrainy.',
     includes: [
       'Zapisy i przypomnienia',
       'Powiadomienia o zamówieniach',
@@ -128,7 +150,7 @@ export const services = [
 
 export const care = {
   title: 'Opieka nad stroną — od 99 zł / mies.',
-  text: 'Aktualizacje, kopie zapasowe i drobne zmiany treści. Możesz zrezygnować w dowolnym miesiącu.',
+  text: 'Aktualizacje, kopie zapasowe i do 30 minut drobnych zmian treści w miesiącu. Możesz zrezygnować w dowolnym miesiącu.',
   cta: { label: 'Zapytaj o opiekę →', href: '#kontakt' },
 } as const;
 
@@ -136,14 +158,15 @@ export const projectsSection = {
   id: 'projekty',
   eyebrow: '02 — Projekty',
   title: 'Projekty, które możesz kliknąć',
-  lead: 'Na razie pokazuję własne projekty i jeden projekt pokazowy dla fikcyjnej firmy z Łodzi. Wszystkie działają — sprawdź je na telefonie.',
+  lead: 'Projekt pokazowy dla fikcyjnej firmy usługowej — tak może wyglądać Twoja strona. Niżej kilka moich aplikacji. Wszystkie działają, sprawdź je na telefonie.',
+  otherTitle: 'Inne moje projekty',
 } as const;
 
 export const featuredProject = {
   id: 'od-nowa',
   badge: 'Projekt pokazowy · marka fikcyjna',
   title: 'OD NOWA',
-  lead: 'Landing page usługi prania kanap z dojazdem w Łodzi.',
+  lead: 'Landing page usługi prania kanap z dojazdem do klienta.',
   description:
     'Kompletna strona: wygodna na telefonie, szybko się ładuje, ma jasną ofertę i formularz zapytania (w trybie demo). Tak może wyglądać Twoja.',
   tech: ['HTML · CSS · JavaScript', 'Vite', 'GitHub Pages'],
@@ -155,14 +178,32 @@ export const featuredProject = {
     label: 'Kod na GitHubie',
     href: 'https://github.com/romanhavryliuk/od-nowa',
   },
-  imageAlt: 'Strona OD NOWA na komputerze i telefonie',
-  // Тексти декоративної мініатюри сайту OD NOWA (з макету).
-  mock: {
-    eyebrow: 'Pranie kanap z dojazdem · Łódź',
-    title: 'Twoja kanapa.',
-    button: 'Wyceń pranie',
-    features: ['U Ciebie w domu', 'Z uwagą na tkaninę', 'Bez zgadywania ceny'],
+  // Скріни першого екрана демо: 1440×900 і 375×812.
+  screens: {
+    desktop: {
+      src: '/images/projects/od-nowa-desktop.webp',
+      width: 1200,
+      height: 750,
+      alt: 'Strona OD NOWA na komputerze: hasło „Twoja kanapa. Jeszcze raz na świeżo.” na tle prania kanapy',
+    },
+    mobile: {
+      src: '/images/projects/od-nowa-mobile.webp',
+      width: 360,
+      height: 780,
+      alt: 'Ta sama strona na telefonie',
+    },
   },
+  // Цифри виміряні на демо 02.12.2026 (Chrome, без кешу). Оновити, якщо демо зміниться.
+  //   — нерозривний пробіл: число й «KB» не розриваються.
+  facts: [
+    {
+      id: 'weight',
+      value: '340 KB',
+      label: 'waży cała strona na telefonie',
+    },
+    { id: 'js', value: '2 KB', label: 'JavaScriptu, reszta to HTML i CSS' },
+    { id: 'tracking', value: '0', label: 'cookies i zewnętrznych skryptów' },
+  ],
 } as const;
 
 export const projects = [
@@ -175,6 +216,10 @@ export const projects = [
     href: 'https://cosmogram-front.vercel.app',
     linkLabel: 'Zobacz projekt →',
     ariaLabel: 'Zobacz projekt Cosmogram',
+    screenshot: {
+      src: '/images/projects/cosmogram.webp',
+      alt: 'Strona główna Cosmogram: nagłówek o mapie nieba w chwili urodzenia i koło zodiaku',
+    },
   },
   {
     id: 'mindterms',
@@ -182,9 +227,14 @@ export const projects = [
     title: 'mindterms',
     description:
       '48 pojęć psychologicznych wyjaśnionych prostym językiem — po polsku, ukraińsku i angielsku.',
-    href: 'https://mindterms.vercel.app',
+    // Одразу польська версія: без /pl сайт перенаправляє на українську.
+    href: 'https://mindterms.vercel.app/pl',
     linkLabel: 'Zobacz projekt →',
     ariaLabel: 'Zobacz projekt mindterms',
+    screenshot: {
+      src: '/images/projects/mindterms.webp',
+      alt: 'Strona główna mindterms po polsku: „Zrozumieć słowa. Dostrzec różnicę.”',
+    },
   },
   {
     id: 'pixasearch',
@@ -194,16 +244,10 @@ export const projects = [
     href: 'https://pixa-search-ruddy.vercel.app',
     linkLabel: 'Zobacz projekt →',
     ariaLabel: 'Zobacz projekt PixaSearch',
-  },
-  {
-    id: 'getmatch',
-    type: 'Bot na Telegramie',
-    title: 'GetMatch UA',
-    description:
-      'Bot randkowy z profilami i wzajemnymi polubieniami. Node.js, TypeScript.',
-    href: 'https://t.me/getmatch_ua_bot',
-    linkLabel: 'Otwórz bota →',
-    ariaLabel: 'Otwórz bota GetMatch UA',
+    screenshot: {
+      src: '/images/projects/pixasearch.webp',
+      alt: 'Strona główna PixaSearch z wyszukiwarką zdjęć i filmów',
+    },
   },
 ] as const;
 
@@ -224,13 +268,13 @@ export const processSection = {
       id: 'rozmowa',
       label: 'Krok 1 · 15 min',
       title: 'Rozmowa',
-      text: 'Online albo przy kawie w Łodzi. Wycenę na piśmie dostajesz w 1–⁠2 dni.',
+      text: 'Online albo przez telefon. Wycenę na piśmie dostajesz w 1–⁠2 dni.',
     },
     {
       id: 'projekt',
       label: 'Krok 2 · zwykle 2–⁠4 dni',
       title: 'Projekt',
-      text: 'Makieta i styl. Poprawiamy, zanim napiszę kod.',
+      text: 'Makieta i styl, 2 rundy poprawek, zanim napiszę kod. Nie pasuje? Kończymy, a płacisz tylko 30% zaliczki.',
     },
     {
       id: 'kodowanie',
@@ -251,15 +295,23 @@ export const about = {
   id: 'o-mnie',
   eyebrow: '04 — O mnie',
   title: 'Cześć, jestem Roman',
-  text: 'Jestem frontend developerem z Łodzi. Pracuję z Reactem, Next.js i TypeScriptem, a boty buduję w Node.js. Po godzinach tworzę muzykę, więc lubię, kiedy strona ma rytm. Rozmawiam po polsku i po ukraińsku.',
+  // Для структурованих даних (JSON-LD), на сторінці не показуються.
+  fullName: 'Roman Havryliuk',
+  jobTitle: 'Frontend developer',
+  text: 'Jestem frontend developerem. Pracuję z Reactem, Next.js i TypeScriptem, a boty buduję w Node.js. Po godzinach tworzę muzykę, więc lubię, kiedy strona ma rytm. Rozmawiam po polsku i po ukraińsku. Biorę 1–⁠2 projekty miesięcznie, żeby każdy dostał moją pełną uwagę.',
   chips: [
     'Polski i ukraiński',
     'React · Next.js · TypeScript',
     'Node.js · boty na Telegramie',
-    'Łódź',
   ],
-  photoPlaceholder: '[Twoje zdjęcie]',
-  photoAlt: 'Roman, twórca web z pomysłem',
+  // Квадрат 680×680 — 2× від ширини блоку (340px).
+  photo: {
+    src: '/images/about/roman-portrait.webp',
+    width: 680,
+    height: 680,
+  },
+  photoAlt:
+    'Roman, twórca web z pomysłem, w czarnej bluzie na ulicy Warszawy, w tle Pałac Kultury',
 } as const;
 
 export const faqSection = {
@@ -279,7 +331,7 @@ export const faq = [
     id: 'faktura',
     question: 'Wystawiasz fakturę?',
     answer:
-      'Formę rozliczenia ustalamy przed startem i wpisujemy do umowy. Zapytaj przy wycenie, a powiem, jak to wygląda w Twoim przypadku.',
+      'Pracuję w ramach działalności nierejestrowanej i nie jestem płatnikiem VAT, więc na życzenie wystawiam rachunek. Jeśli Twoja firma potrzebuje faktury VAT, rozliczymy się przez Useme — wtedy fakturę wystawia serwis.',
   },
   {
     id: 'czas',
@@ -303,41 +355,82 @@ export const faq = [
     id: 'platnosc',
     question: 'Jak wygląda płatność?',
     answer:
-      '50% przed startem, 50% po odbiorze. Cena się nie zmienia, chyba że razem rozszerzymy zakres.',
+      '30% zaliczki na start — za makietę. Jeśli po 2 rundach poprawek makieta Ci nie odpowiada, kończymy współpracę i nic więcej nie płacisz. Pozostałe 70% po odbiorze, przed publikacją. Cena się nie zmienia, chyba że razem rozszerzymy zakres.',
+  },
+  {
+    id: 'zdalnie',
+    question: 'Pracujesz tylko lokalnie?',
+    answer:
+      'Nie, pracuję zdalnie z klientami z całej Polski. Rozmawiamy online albo przez telefon, a postęp widzisz pod roboczym linkiem.',
   },
 ] as const;
 
 export const contact = {
   id: 'kontakt',
-  status: 'Wolne terminy: [miesiąc]',
+  // 1–2, а не більше: ліміт działalności nierejestrowanej — 10 813,50 zł доходу на квартал (2026).
+  status: 'Przyjmuję zapytania · 1–⁠2 projekty miesięcznie',
   title: 'Bezpłatna wycena albo mini-audyt Twojej strony',
-  text: 'Napisz kilka słów o firmie. Odpowiem z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
+  text: 'Napisz kilka słów o firmie. Odpowiem do 24 h w dni robocze z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
   // Заглушки в [дужках] Роман заповнює сам.
   // Порядок: спершу канали, якими користується більшість поляків, Telegram — останнім.
   channels: [
     {
       id: 'whatsapp',
       label: 'WhatsApp',
-      value: '+48 [numer]',
-      href: 'https://wa.me/48[numer]',
+      value: PHONE_DISPLAY,
+      href: WHATSAPP_HREF,
     },
     {
       id: 'email',
       label: 'E-mail',
-      value: 'kontakt@webzpomyslem.pl',
-      href: 'mailto:kontakt@webzpomyslem.pl',
+      value: CONTACT_EMAIL,
+      href: EMAIL_HREF,
     },
     {
       id: 'phone',
       label: 'Telefon',
-      value: '+48 [numer]',
-      href: 'tel:+48[numer]',
+      value: PHONE_DISPLAY,
+      href: PHONE_HREF,
     },
     {
       id: 'telegram',
-      label: 'Telegram — także po ukraińsku',
-      value: '@[twój_nick]',
-      href: 'https://t.me/[twój_nick]',
+      label: 'Telegram (też po ukraińsku)',
+      value: `@${TELEGRAM_HANDLE}`,
+      href: TELEGRAM_HREF,
+    },
+  ],
+} as const;
+
+// Плаваюча кнопка-бульбашка справа внизу: розкриває меню з усіма каналами.
+// Назва кнопки не змінюється: стан «відкрито/закрито» передає aria-expanded.
+export const quickContact = {
+  ariaLabel: 'Szybki kontakt',
+  toggleLabel: 'Kontakt',
+  items: [
+    {
+      channelId: 'whatsapp',
+      label: 'WhatsApp',
+      href: WHATSAPP_HREF,
+      isExternal: true,
+    },
+    {
+      channelId: 'telegram',
+      label: 'Telegram',
+      href: TELEGRAM_HREF,
+      isExternal: true,
+    },
+    {
+      // Номер, а не «Zadzwoń»: на комп'ютері tel: нічого не робить, а номер можна переписати.
+      channelId: 'phone',
+      label: PHONE_DISPLAY,
+      href: PHONE_HREF,
+      isExternal: false,
+    },
+    {
+      channelId: 'email',
+      label: 'E-mail',
+      href: EMAIL_HREF,
+      isExternal: false,
     },
   ],
 } as const;
@@ -354,14 +447,15 @@ export const contactForm = {
     },
     contact: {
       label: 'E-mail lub telefon',
-      placeholder: 'Jak mogę odpowiedzieć?',
+      // Короткий приклад: довша фраза обрізалась у полі на 1440.
+      placeholder: 'np. anna@firma.pl',
       isRequired: true,
     },
     services: {
       label: 'Czego potrzebujesz?',
       isRequired: false,
       options: [
-        { id: 'landing', label: 'Landing page' },
+        { id: 'landing', label: 'Landing page / wizytówka' },
         { id: 'firmowa', label: 'Strona firmowa' },
         { id: 'redesign', label: 'Redesign' },
         { id: 'bot', label: 'Bot na Telegramie' },
@@ -370,7 +464,7 @@ export const contactForm = {
     },
     message: {
       label: 'Kilka słów o firmie',
-      placeholder: 'Np. salon fryzjerski w Łodzi, chcę zapisy przez stronę',
+      placeholder: 'Np. salon fryzjerski, chcę zapisy przez stronę',
       isRequired: false,
     },
   },
@@ -382,13 +476,13 @@ export const contactForm = {
     after: '.',
   },
   submit: 'Wyślij zapytanie',
-  note: 'Formularz jeszcze nie wysyła wiadomości. Do tego czasu napisz do mnie bezpośrednio — kontakty znajdziesz w tej sekcji.',
-  // notReady — поки форма не надсилає. Решта — для етапу відправки (Server Action), поки не використовується свідомо. Потребують вичитки носієм.
+  note: 'Odpowiadam do 24 h w dni robocze.',
+  // Приховане поле-пастка для ботів (honeypot). Людина його не бачить.
+  honeypotLabel: 'Nie wypełniaj tego pola',
+  // Повідомлення Server Action sendContact. Потребують вичитки носієм.
   messages: {
-    notReady:
-      'Wiadomość nie została wysłana — formularz jeszcze nie działa. Napisz do mnie bezpośrednio, kontakty znajdziesz w tej sekcji.',
     sending: 'Wysyłam…',
-    success: 'Dziękuję! Twoje zapytanie dotarło. Odpowiem w 1–⁠2 dni robocze.',
+    success: 'Dziękuję! Twoje zapytanie dotarło. Odpowiem do 24 h w dni robocze.',
     error:
       'Coś poszło nie tak. Spróbuj ponownie albo napisz na WhatsAppie lub e-mailem.',
     rateLimited: 'Za dużo prób. Spróbuj ponownie za kilka minut.',
@@ -399,46 +493,165 @@ export const contactForm = {
 
 export const footer = {
   logoLines: ['web z', 'pomysłem'],
+  bulbLabel: 'Rozświetl pomysł',
   columns: [
     {
       id: 'uslugi',
       title: 'Usługi',
       links: [
-        { label: 'Landing page', href: '#uslugi' },
-        { label: 'Strona firmowa', href: '#uslugi' },
-        { label: 'Redesign i opieka', href: '#uslugi' },
-        { label: 'Boty na Telegramie', href: '#uslugi' },
+        { label: 'Landing page / wizytówka', href: '/#uslugi' },
+        { label: 'Strona firmowa', href: '/#uslugi' },
+        { label: 'Redesign i opieka', href: '/#uslugi' },
+        { label: 'Boty na Telegramie', href: '/#uslugi' },
       ],
     },
     {
       id: 'strona',
       title: 'Strona',
       links: [
-        { label: 'Projekty', href: '#projekty' },
-        { label: 'Jak pracuję', href: '#proces' },
-        { label: 'FAQ', href: '#faq' },
-        { label: 'Kontakt', href: '#kontakt' },
+        { label: 'Projekty', href: '/#projekty' },
+        { label: 'Jak pracuję', href: '/#proces' },
+        { label: 'FAQ', href: '/#faq' },
+        { label: 'Kontakt', href: '/#kontakt' },
       ],
     },
     {
       id: 'kontakt',
       title: 'Kontakt',
       links: [
-        { label: 'WhatsApp', href: 'https://wa.me/48[numer]' },
-        { label: 'Telegram', href: 'https://t.me/[twój_nick]' },
-        {
-          label: 'kontakt@webzpomyslem.pl',
-          href: 'mailto:kontakt@webzpomyslem.pl',
-        },
+        { label: 'WhatsApp', href: WHATSAPP_HREF },
+        { label: 'Telegram', href: TELEGRAM_HREF },
+        { label: CONTACT_EMAIL, href: EMAIL_HREF },
         { label: 'GitHub', href: 'https://github.com/romanhavryliuk' },
       ],
     },
   ],
   copyright:
-    '© 2026 web z pomysłem — szybkie strony i boty na Telegramie dla małych firm z Łodzi.',
+    '© 2026 web z pomysłem — strony internetowe i boty na Telegramie dla firm i specjalistów.',
   // Сторінки cookies немає: сайт нічого не зберігає на пристрої (ст. 399 PKE).
   // Повернути посилання, якщо з'явиться аналітика, карти чи вбудоване відео.
   legalLinks: [
     { label: 'Polityka prywatności', href: '/polityka-prywatnosci' },
+  ],
+} as const;
+
+// Сторінка /polityka-prywatnosci (RODO, ст. 13).
+// Сторінка 404 (src/app/not-found.tsx). Потребує вичитки носієм.
+export const notFound = {
+  metaTitle: 'Nie znaleziono strony — web z pomysłem',
+  code: '404',
+  title: 'Tej strony nie ma',
+  text: 'Adres mógł się zmienić albo zawiera literówkę. Wszystko, co ważne, znajdziesz na stronie głównej.',
+  homeLink: { label: '← Wróć na stronę główną', href: '/' },
+} as const;
+
+// Заглушки в [дужках] Роман заповнює сам. Текст — не юридична консультація:
+// перед запуском варто дати вичитати юристу й носію мови.
+// Перевіряти при змінах: нові сервіси (аналітика, CRM), cookies, інший хостинг.
+export const privacyPolicy = {
+  path: '/polityka-prywatnosci',
+  meta: {
+    title: 'Polityka prywatności — web z pomysłem',
+    description:
+      'Jakie dane zbiera strona web z pomysłem, po co, komu je przekazuję i jakie masz prawa.',
+  },
+  title: 'Polityka prywatności',
+  updated: 'Ostatnia aktualizacja: 2 grudnia 2026 r.',
+  lead: 'Ta strona wyjaśnia, co dzieje się z Twoimi danymi, kiedy piszesz do mnie przez formularz albo bezpośrednio. Zbieram tylko to, czego potrzebuję, żeby odpowiedzieć i przygotować wycenę.',
+  backLink: { label: '← Wróć na stronę główną', href: '/' },
+  sections: [
+    {
+      id: 'administrator',
+      title: 'Kto jest administratorem danych',
+      paragraphs: [
+        'Administratorem Twoich danych osobowych jest Roman Havryliuk, prowadzący działalność nierejestrowaną (art. 5 ustawy — Prawo przedsiębiorców).',
+        'We wszystkich sprawach dotyczących danych napisz na adres:',
+      ],
+      items: [],
+      link: { label: CONTACT_EMAIL, href: EMAIL_HREF },
+    },
+    {
+      id: 'dane',
+      title: 'Jakie dane zbieram',
+      paragraphs: [],
+      items: [
+        'Z formularza: imię, e-mail lub numer telefonu, wybrane usługi i treść wiadomości.',
+        'Gdy piszesz lub dzwonisz bezpośrednio (e-mail, telefon, WhatsApp, Telegram): dane, które sam podasz, w tym numer telefonu lub nazwę konta.',
+        'Automatycznie: hosting zapisuje w logach serwera adres IP, typ przeglądarki i czas wizyty.',
+      ],
+      link: null,
+    },
+    {
+      id: 'cel',
+      title: 'Po co i na jakiej podstawie',
+      paragraphs: [],
+      items: [
+        'Odpowiedź na zapytanie i przygotowanie wyceny — to działania przed zawarciem umowy, podejmowane na Twoje żądanie (art. 6 ust. 1 lit. b RODO).',
+        'Ochrona strony przed spamem i nadużyciami, w tym ograniczenie liczby wysyłanych zapytań — mój prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).',
+        'Jeśli zaczniemy współpracę: realizacja umowy (art. 6 ust. 1 lit. b RODO) i obowiązki podatkowe (art. 6 ust. 1 lit. c RODO).',
+      ],
+      link: null,
+    },
+    {
+      id: 'odbiorcy',
+      title: 'Komu przekazuję dane',
+      paragraphs: [
+        'Nie sprzedaję danych i nie wysyłam newslettera. Dane trafiają tylko do usług, bez których strona i formularz nie działają:',
+      ],
+      items: [
+        'Vercel Inc. — hosting strony i obsługa formularza.',
+        'Telegram — powiadomienie o nowym zapytaniu na moim telefonie.',
+        'Resend — przesłanie zapytania na moją skrzynkę e-mail.',
+      ],
+      link: null,
+    },
+    {
+      id: 'transfer',
+      title: 'Przekazywanie danych poza EOG',
+      paragraphs: [
+        'Część tych usług działa poza Europejskim Obszarem Gospodarczym, m.in. w USA. Dane są wtedy przekazywane na podstawie decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony (EU-U.S. Data Privacy Framework) albo standardowych klauzul umownych zatwierdzonych przez Komisję.',
+      ],
+      items: [],
+      link: null,
+    },
+    {
+      id: 'okres',
+      title: 'Jak długo przechowuję dane',
+      paragraphs: [],
+      items: [
+        'Zapytanie, po którym nie zaczęliśmy współpracy — do 6 miesięcy od ostatniego kontaktu.',
+        'Dane klienta — przez czas trwania umowy, a potem przez okres przedawnienia roszczeń i tak długo, jak wymagają tego przepisy podatkowe.',
+        'Logi serwera — przez krótki okres ustalony przez dostawcę hostingu.',
+      ],
+      link: null,
+    },
+    {
+      id: 'prawa',
+      title: 'Twoje prawa',
+      paragraphs: [
+        'Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia. Możesz też wnieść sprzeciw wobec przetwarzania opartego na moim prawnie uzasadnionym interesie.',
+        'Jeśli uważasz, że przetwarzam dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).',
+      ],
+      items: [],
+      link: null,
+    },
+    {
+      id: 'dobrowolnosc',
+      title: 'Czy muszę podać dane',
+      paragraphs: [
+        'Podanie danych jest dobrowolne, ale bez imienia i sposobu kontaktu nie będę mógł odpowiedzieć na zapytanie. Nie podejmuję wobec Ciebie zautomatyzowanych decyzji i nie profiluję Cię.',
+      ],
+      items: [],
+      link: null,
+    },
+    {
+      id: 'cookies',
+      title: 'Pliki cookies',
+      paragraphs: [
+        'Strona nie używa plików cookies, narzędzi analitycznych ani reklamowych i nie zapisuje niczego na Twoim urządzeniu. Jeśli to się zmieni, zaktualizuję tę politykę i poproszę o zgodę tam, gdzie jest wymagana.',
+      ],
+      items: [],
+      link: null,
+    },
   ],
 } as const;

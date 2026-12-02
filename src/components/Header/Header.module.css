@@ -1,113 +1,34 @@
+/* Висоту шапки на кожному брейкпоінті дзеркалить --header-height у globals.css (для scroll-margin якорів). */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+}
+
+.inner {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 4px 12px;
   /* Лише longhand: shorthand padding перебив би горизонтальні відступи .container. */
-  padding-top: 16px;
-  padding-bottom: 4px;
-}
-
-.header .cta {
-  min-height: 44px;
-  grid-column: 2;
-  grid-row: 1;
-  padding: 10px 16px;
-  font-size: 14px;
-}
-
-/* На телефоні посилання не влазять у рядок — прокручуються вбік без смуги прокрутки. */
-.nav {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.nav::-webkit-scrollbar {
-  display: none;
-}
-
-.list {
-  display: flex;
-  gap: 16px;
-  padding: 0;
-  list-style: none;
-  white-space: nowrap;
-}
-
-.link {
-  min-height: 44px;
-  position: relative;
-  display: block;
-  padding: 10px 0;
-  color: var(--color-choco);
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.link::after {
-  position: absolute;
-  right: 0;
-  bottom: 5px;
-  left: 0;
-  height: 2px;
-  border-radius: 2px;
-  background-color: var(--color-terra);
-  content: '';
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--motion-fast) var(--motion-ease);
-}
-
-.link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .link:hover::after {
-    transform: scaleX(1);
-  }
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 @media screen and (min-width: 768px) {
-  .header {
-    gap: 8px 24px;
-    padding-top: 20px;
-    padding-bottom: 8px;
-  }
-  .header .cta {
-    padding: 12px 22px;
-    font-size: 16px;
-  }
-  .list {
-    gap: 28px;
-  }
-  .link {
-    font-size: 16px;
+  .inner {
+    gap: 0 24px;
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
 }
 
 @media screen and (min-width: 1440px) {
-  .header {
-    grid-template-columns: auto 1fr auto;
-    gap: 0 40px;
-    padding-top: 28px;
-    padding-bottom: 12px;
-  }
-
-  .nav {
-    grid-column: 2;
-    grid-row: 1;
-    width: auto;
-    justify-self: center;
-  }
-  .list {
-    gap: 32px;
-  }
-  .header .cta {
-    grid-column: 3;
+  .inner {
+    padding-top: 16px;
+    padding-bottom: 16px;
   }
 }

@@ -6,8 +6,10 @@
 }
 
 /* padding-top — місце для ілюстрацій, що виступають над картками. */
+/* minmax(0, 1fr): без цього колонка розтягується до min-content картки й на 320 дає горизонтальний скрол. */
 .grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 64px 24px;
   padding: 28px 0 0;
   list-style: none;
@@ -15,6 +17,23 @@
 
 .gridItem {
   display: flex;
+}
+
+.extras {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pricingNote {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.promo {
+  padding: 18px 28px;
+  border-radius: 20px;
+  background-color: var(--color-butter);
 }
 
 .care {

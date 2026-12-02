@@ -11,6 +11,18 @@
   padding-bottom: 72px;
 }
 
+.other {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.otherTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+}
+
 .grid {
   display: grid;
   gap: 20px;
@@ -35,6 +47,6 @@
   }
 
   .grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }

@@ -1,9 +1,10 @@
+import Link from 'next/link';
 import { nav } from '@/content/pl';
 import css from './Logo.module.css';
 
 export const Logo = () => {
   return (
-    <a href="#top" className={css.logo}>
+    <Link href="/#top" className={css.logo}>
       <svg
         className={css.icon}
         width="28"
@@ -35,6 +36,6 @@ export const Logo = () => {
         />
       </svg>
       <span className={css.text}>{nav.logo}</span>
-    </a>
+    </Link>
   );
 };

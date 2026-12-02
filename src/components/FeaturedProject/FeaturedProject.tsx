@@ -1,40 +1,43 @@
+import Image from 'next/image';
 import { featuredProject } from '@/content/pl';
 import { Button } from '@/components/Button';
 import { Pill } from '@/components/Pill';
 import css from './FeaturedProject.module.css';
 
-const { mock } = featuredProject;
+const { screens, facts } = featuredProject;
 
-// Декоративна мініатюра сайту OD NOWA (ноутбук + телефон) — до появи справжнього скріна.
-const ProjectMock = () => (
-  <div className={css.mock} aria-hidden="true">
+// На 1440 картка ділиться навпіл, нижче — на всю ширину контейнера.
+const DESKTOP_SIZES =
+  '(min-width: 1440px) 480px, (min-width: 768px) 560px, 90vw';
+const MOBILE_SIZES = '132px';
+
+// Справжні скріни демо в рамках браузера й телефона.
+const ProjectShowcase = () => (
+  <div className={css.showcase}>
     <div className={css.browser}>
-      <div className={css.browserBar}>
+      <div className={css.browserBar} aria-hidden="true">
         <span className={css.browserDot} />
         <span className={css.browserDot} />
         <span className={css.browserDot} />
       </div>
-      <div className={css.browserHero}>
-        <span className={css.mockEyebrow}>{mock.eyebrow}</span>
-        <span className={css.mockTitle}>{mock.title}</span>
-        <span className={css.mockLine} />
-        <span className={css.mockButton}>{mock.button}</span>
-      </div>
-      <div className={css.browserFeatures}>
-        {mock.features.map((feature) => (
-          <span key={feature} className={css.mockFeature}>
-            {feature}
-          </span>
-        ))}
-      </div>
+      <Image
+        src={screens.desktop.src}
+        width={screens.desktop.width}
+        height={screens.desktop.height}
+        alt={screens.desktop.alt}
+        sizes={DESKTOP_SIZES}
+        className={css.screen}
+      />
     </div>
     <div className={css.phone}>
-      <div className={css.phoneScreen}>
-        <span className={css.phoneTitle}>{mock.title}</span>
-        <span className={css.phoneLine} />
-        <span className={`${css.phoneLine} ${css.phoneLineShort}`} />
-        <span className={css.phoneButton} />
-      </div>
+      <Image
+        src={screens.mobile.src}
+        width={screens.mobile.width}
+        height={screens.mobile.height}
+        alt={screens.mobile.alt}
+        sizes={MOBILE_SIZES}
+        className={css.phoneScreen}
+      />
     </div>
   </div>
 );
@@ -42,12 +45,20 @@ const ProjectMock = () => (
 export const FeaturedProject = () => {
   return (
     <article id={featuredProject.id} className={css.card}>
-      <ProjectMock />
+      <ProjectShowcase />
       <div className={css.info}>
         <Pill variant="badge">{featuredProject.badge}</Pill>
         <h3 className={css.title}>{featuredProject.title}</h3>
         <p className={css.lead}>{featuredProject.lead}</p>
         <p className={css.description}>{featuredProject.description}</p>
+        <dl className={css.facts}>
+          {facts.map((fact) => (
+            <div key={fact.id} className={css.fact}>
+              <dt className={css.factLabel}>{fact.label}</dt>
+              <dd className={css.factValue}>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
         <ul className={css.tech}>
           {featuredProject.tech.map((item) => (
             <li key={item} className={css.techItem}>

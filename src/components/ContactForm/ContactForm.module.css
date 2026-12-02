@@ -15,6 +15,13 @@
   gap: 14px;
 }
 
+/* Обгортка «поле + помилка»: помилка поза <label>, щоб не дописувалась до назви поля для скрінрідера. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .label {
   display: flex;
   flex-direction: column;
@@ -47,6 +54,25 @@
 
 .textarea {
   resize: vertical;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-terra-dark);
+}
+
+.fieldError {
+  color: var(--color-terra-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Поле-пастка для ботів: поза екраном, але не display: none — частина ботів такі поля пропускає. */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .fieldset {
@@ -135,7 +161,12 @@
 }
 
 .noteAlert {
-  color: var(--color-choco);
+  color: var(--color-terra-dark);
+  font-weight: 600;
+}
+
+.noteSuccess {
+  color: var(--color-sage-dark);
   font-weight: 600;
 }
 

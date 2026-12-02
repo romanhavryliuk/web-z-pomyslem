@@ -8,6 +8,7 @@ import { Hero } from '@/components/Hero';
 import { PageMotion } from '@/components/PageMotion';
 import { Process } from '@/components/Process';
 import { Projects } from '@/components/Projects';
+import { QuickContact } from '@/components/QuickContact';
 import { Services } from '@/components/Services';
 import { StructuredData } from '@/components/StructuredData';
 import { TrustBar } from '@/components/TrustBar';
@@ -29,6 +30,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <QuickContact />
       <PageMotion />
     </>
   );
