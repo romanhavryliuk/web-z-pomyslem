@@ -9,8 +9,9 @@ export const CONTACT_LIMITS = {
   message: 2000,
 } as const;
 
-// Приховане поле з часом, коли форма стала доступна (мс від epoch). Ставить клієнт, перевіряє сервер.
-export const FORM_STARTED_AT_FIELD = 'startedAt';
+// Приховане поле: скільки мс людина заповнювала форму. Міряє клієнт монотонним
+// годинником (performance.now), тож на результат не впливає системний час пристрою.
+export const FORM_FILL_TIME_FIELD = 'fillTimeMs';
 
 export type ContactFormValues = {
   name: string;
