@@ -9,6 +9,9 @@ export const CONTACT_LIMITS = {
   message: 2000,
 } as const;
 
+// Приховане поле з часом, коли форма стала доступна (мс від epoch). Ставить клієнт, перевіряє сервер.
+export const FORM_STARTED_AT_FIELD = 'startedAt';
+
 export type ContactFormValues = {
   name: string;
   contact: string;

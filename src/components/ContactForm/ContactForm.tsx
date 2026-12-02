@@ -7,6 +7,7 @@ import { contactForm } from '@/content/pl';
 import { Button } from '@/components/Button';
 import {
   CONTACT_LIMITS,
+  FORM_STARTED_AT_FIELD,
   INITIAL_CONTACT_STATE,
   type ContactFormState,
 } from '@/lib/contactFormState';
@@ -39,6 +40,15 @@ export const ContactForm = () => {
   const { values, fieldErrors } = state;
   const nameRef = useRef<HTMLInputElement>(null);
   const contactRef = useRef<HTMLInputElement>(null);
+  const startedAtRef = useRef<HTMLInputElement>(null);
+
+  // Час, коли форма стала доступна. Сервер відсіює надто швидкі відправки (боти).
+  // Залежність від state: після відправки React скидає поля форми, тож час ставимо знову.
+  useEffect(() => {
+    if (startedAtRef.current) {
+      startedAtRef.current.value = String(Date.now());
+    }
+  }, [state]);
 
   // Після серверної валідації фокус — на перше поле з помилкою, щоб її одразу почули й побачили.
   useEffect(() => {
@@ -173,6 +183,11 @@ export const ContactForm = () => {
           autoComplete="off"
         />
       </div>
+      <input
+        ref={startedAtRef}
+        type="hidden"
+        name={FORM_STARTED_AT_FIELD}
+      />
 
       <p className={css.consent}>
         {consent.before}

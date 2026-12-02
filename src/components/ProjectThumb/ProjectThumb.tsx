@@ -14,30 +14,20 @@ type Screenshot = {
 };
 
 type ProjectThumbProps = {
-  screenshot: Screenshot | null;
+  screenshot: Screenshot;
 };
 
 export const ProjectThumb = ({ screenshot }: ProjectThumbProps) => {
-  if (screenshot) {
-    return (
-      <div className={css.thumb}>
-        <Image
-          src={screenshot.src}
-          width={SCREENSHOT_WIDTH}
-          height={SCREENSHOT_HEIGHT}
-          alt={screenshot.alt}
-          sizes={SCREENSHOT_SIZES}
-          className={css.screenshot}
-        />
-      </div>
-    );
-  }
-
   return (
-    <div className={`${css.thumb} ${css.chat}`} aria-hidden="true">
-      <div className={`${css.bubble} ${css.incoming} ${css.wide}`} />
-      <div className={`${css.bubble} ${css.outgoing}`} />
-      <div className={`${css.bubble} ${css.incoming} ${css.widest}`} />
+    <div className={css.thumb}>
+      <Image
+        src={screenshot.src}
+        width={SCREENSHOT_WIDTH}
+        height={SCREENSHOT_HEIGHT}
+        alt={screenshot.alt}
+        sizes={SCREENSHOT_SIZES}
+        className={css.screenshot}
+      />
     </div>
   );
 };

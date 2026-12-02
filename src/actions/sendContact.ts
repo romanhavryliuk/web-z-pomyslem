@@ -4,6 +4,7 @@ import { headers } from 'next/headers';
 import { contactSchema } from '@/lib/contactSchema';
 import {
   EMPTY_CONTACT_VALUES,
+  FORM_STARTED_AT_FIELD,
   type ContactFieldErrors,
   type ContactFormState,
   type ContactFormValues,
@@ -14,6 +15,16 @@ import { checkRateLimit } from '@/lib/rateLimit';
 // Приховане поле-пастка: людина його не бачить, боти заповнюють.
 const HONEYPOT_FIELD = 'website';
 const UNKNOWN_CLIENT = 'unknown';
+// Людина не заповнить ім'я й контакт швидше, ніж за 3 с; бот — заповнює одразу.
+const MIN_FILL_TIME_MS = 3000;
+
+type FillTimeCheck = 'ok' | 'tooFast' | 'missing';
+
+const checkFillTime = (formData: FormData, now = Date.now()): FillTimeCheck => {
+  const startedAt = Number(readString(formData, FORM_STARTED_AT_FIELD));
+  if (!Number.isFinite(startedAt) || startedAt <= 0) return 'missing';
+  return now - startedAt < MIN_FILL_TIME_MS ? 'tooFast' : 'ok';
+};
 
 const readString = (formData: FormData, key: string) => {
   const value = formData.get(key);
@@ -46,9 +57,17 @@ export async function sendContact(
 ): Promise<ContactFormState> {
   const values = readValues(formData);
 
+  const fillTime = checkFillTime(formData);
+
   // Ботові показуємо «успіх», щоб він не підбирав обхід.
-  if (readString(formData, HONEYPOT_FIELD)) {
+  if (readString(formData, HONEYPOT_FIELD) || fillTime === 'tooFast') {
     return { status: 'success', values: EMPTY_CONTACT_VALUES, fieldErrors: {} };
+  }
+
+  // Без часу — або вимкнений JavaScript, або запит в обхід форми. Людина побачить
+  // помилку з порадою написати в WhatsApp чи на пошту, тож заявка не пропаде мовчки.
+  if (fillTime === 'missing') {
+    return { status: 'error', values, fieldErrors: {} };
   }
 
   const parsed = contactSchema.safeParse(values);

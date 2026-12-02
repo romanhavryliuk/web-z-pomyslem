@@ -299,7 +299,7 @@ export const about = {
   // Для структурованих даних (JSON-LD), на сторінці не показуються.
   fullName: 'Roman Havryliuk',
   jobTitle: 'Frontend developer',
-  text: 'Jestem frontend developerem. Pracuję z Reactem, Next.js i TypeScriptem, a boty buduję w Node.js. Po godzinach tworzę muzykę, więc lubię, kiedy strona ma rytm. Rozmawiam po polsku i po ukraińsku. Biorę 2–⁠3 projekty miesięcznie, żeby każdy dostał moją pełną uwagę.',
+  text: 'Jestem frontend developerem. Pracuję z Reactem, Next.js i TypeScriptem, a boty buduję w Node.js. Po godzinach tworzę muzykę, więc lubię, kiedy strona ma rytm. Rozmawiam po polsku i po ukraińsku. Biorę 1–⁠2 projekty miesięcznie, żeby każdy dostał moją pełną uwagę.',
   chips: [
     'Polski i ukraiński',
     'React · Next.js · TypeScript',
@@ -332,7 +332,7 @@ export const faq = [
     id: 'faktura',
     question: 'Wystawiasz fakturę?',
     answer:
-      'Formę rozliczenia ustalamy przed startem i wpisujemy do umowy. Zapytaj przy wycenie, a powiem, jak to wygląda w Twoim przypadku.',
+      'Pracuję w ramach działalności nierejestrowanej i nie jestem płatnikiem VAT, więc na życzenie wystawiam rachunek. Jeśli Twoja firma potrzebuje faktury VAT, rozliczymy się przez Useme — wtedy fakturę wystawia serwis.',
   },
   {
     id: 'czas',
@@ -368,7 +368,8 @@ export const faq = [
 
 export const contact = {
   id: 'kontakt',
-  status: '2–⁠3 projekty miesięcznie · wolne terminy: [miesiąc]',
+  // 1–2, а не більше: ліміт działalności nierejestrowanej — 10 813,50 zł доходу на квартал (2026).
+  status: 'Przyjmuję zapytania · 1–⁠2 projekty miesięcznie',
   title: 'Bezpłatna wycena albo mini-audyt Twojej strony',
   text: 'Napisz kilka słów o firmie. Odpowiem do 24 h w dni robocze z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
   // Заглушки в [дужках] Роман заповнює сам.
@@ -563,7 +564,7 @@ export const privacyPolicy = {
       id: 'administrator',
       title: 'Kto jest administratorem danych',
       paragraphs: [
-        'Administratorem Twoich danych osobowych jest Roman Havryliuk, [forma działalności, adres i NIP].',
+        'Administratorem Twoich danych osobowych jest Roman Havryliuk, prowadzący działalność nierejestrowaną (art. 5 ustawy — Prawo przedsiębiorców).',
         'We wszystkich sprawach dotyczących danych napisz na adres:',
       ],
       items: [],

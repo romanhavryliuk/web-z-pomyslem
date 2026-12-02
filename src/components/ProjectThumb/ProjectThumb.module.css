@@ -18,37 +18,3 @@
 .butter {
   background-color: var(--color-butter);
 }
-
-/* Ілюстрація чату — для бота, в якого немає сторінки для скріна. */
-.chat {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding: 18px;
-}
-
-.bubble {
-  height: 22px;
-}
-
-.incoming {
-  align-self: flex-start;
-  border-radius: 12px 12px 12px 4px;
-  background-color: var(--color-surface);
-}
-
-.outgoing {
-  align-self: flex-end;
-  width: 45%;
-  border-radius: 12px 12px 4px 12px;
-  background-color: var(--color-butter);
-}
-
-.wide {
-  width: 55%;
-}
-
-.widest {
-  width: 65%;
-}
