@@ -13,12 +13,13 @@ export const nav = {
   logo: 'web z pomysłem',
   ariaLabel: 'Główna nawigacja',
   links: [
-    { label: 'Usługi i ceny', href: '#uslugi' },
-    { label: 'Projekty', href: '#projekty' },
-    { label: 'Jak pracuję', href: '#proces' },
-    { label: 'FAQ', href: '#faq' },
+    // «/#…», а не «#…»: шапка є й на сторінці політики, звідки якір має вести на головну.
+    { label: 'Usługi i ceny', href: '/#uslugi' },
+    { label: 'Projekty', href: '/#projekty' },
+    { label: 'Jak pracuję', href: '/#proces' },
+    { label: 'FAQ', href: '/#faq' },
   ],
-  cta: { label: 'Wyceń projekt', href: '#kontakt' },
+  cta: { label: 'Wyceń projekt', href: '/#kontakt' },
 } as const;
 
 export const hero = {
@@ -437,20 +438,20 @@ export const footer = {
       id: 'uslugi',
       title: 'Usługi',
       links: [
-        { label: 'Landing page', href: '#uslugi' },
-        { label: 'Strona firmowa', href: '#uslugi' },
-        { label: 'Redesign i opieka', href: '#uslugi' },
-        { label: 'Boty na Telegramie', href: '#uslugi' },
+        { label: 'Landing page', href: '/#uslugi' },
+        { label: 'Strona firmowa', href: '/#uslugi' },
+        { label: 'Redesign i opieka', href: '/#uslugi' },
+        { label: 'Boty na Telegramie', href: '/#uslugi' },
       ],
     },
     {
       id: 'strona',
       title: 'Strona',
       links: [
-        { label: 'Projekty', href: '#projekty' },
-        { label: 'Jak pracuję', href: '#proces' },
-        { label: 'FAQ', href: '#faq' },
-        { label: 'Kontakt', href: '#kontakt' },
+        { label: 'Projekty', href: '/#projekty' },
+        { label: 'Jak pracuję', href: '/#proces' },
+        { label: 'FAQ', href: '/#faq' },
+        { label: 'Kontakt', href: '/#kontakt' },
       ],
     },
     {
@@ -473,5 +474,120 @@ export const footer = {
   // Повернути посилання, якщо з'явиться аналітика, карти чи вбудоване відео.
   legalLinks: [
     { label: 'Polityka prywatności', href: '/polityka-prywatnosci' },
+  ],
+} as const;
+
+// Сторінка /polityka-prywatnosci (RODO, ст. 13).
+// Заглушки в [дужках] Роман заповнює сам. Текст — не юридична консультація:
+// перед запуском варто дати вичитати юристу й носію мови.
+// Перевіряти при змінах: нові сервіси (аналітика, CRM), cookies, інший хостинг.
+export const privacyPolicy = {
+  path: '/polityka-prywatnosci',
+  meta: {
+    title: 'Polityka prywatności — web z pomysłem',
+    description:
+      'Jakie dane zbiera strona web z pomysłem, po co, komu je przekazuję i jakie masz prawa.',
+  },
+  title: 'Polityka prywatności',
+  updated: 'Ostatnia aktualizacja: 2 grudnia 2026 r.',
+  lead: 'Ta strona wyjaśnia, co dzieje się z Twoimi danymi, kiedy piszesz do mnie przez formularz albo bezpośrednio. Zbieram tylko to, czego potrzebuję, żeby odpowiedzieć i przygotować wycenę.',
+  backLink: { label: '← Wróć na stronę główną', href: '/' },
+  sections: [
+    {
+      id: 'administrator',
+      title: 'Kto jest administratorem danych',
+      paragraphs: [
+        'Administratorem Twoich danych osobowych jest Roman Havryliuk, [forma działalności, adres i NIP].',
+        'We wszystkich sprawach dotyczących danych napisz na adres:',
+      ],
+      items: [],
+      link: {
+        label: 'kontakt@webzpomyslem.pl',
+        href: 'mailto:kontakt@webzpomyslem.pl',
+      },
+    },
+    {
+      id: 'dane',
+      title: 'Jakie dane zbieram',
+      paragraphs: [],
+      items: [
+        'Z formularza: imię, e-mail lub numer telefonu, wybrane usługi i treść wiadomości.',
+        'Gdy piszesz lub dzwonisz bezpośrednio (e-mail, telefon, WhatsApp, Telegram): dane, które sam podasz, w tym numer telefonu lub nazwę konta.',
+        'Automatycznie: hosting zapisuje w logach serwera adres IP, typ przeglądarki i czas wizyty.',
+      ],
+      link: null,
+    },
+    {
+      id: 'cel',
+      title: 'Po co i na jakiej podstawie',
+      paragraphs: [],
+      items: [
+        'Odpowiedź na zapytanie i przygotowanie wyceny — to działania przed zawarciem umowy, podejmowane na Twoje żądanie (art. 6 ust. 1 lit. b RODO).',
+        'Ochrona strony przed spamem i nadużyciami, w tym ograniczenie liczby wysyłanych zapytań — mój prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).',
+        'Jeśli zaczniemy współpracę: realizacja umowy (art. 6 ust. 1 lit. b RODO) i obowiązki podatkowe (art. 6 ust. 1 lit. c RODO).',
+      ],
+      link: null,
+    },
+    {
+      id: 'odbiorcy',
+      title: 'Komu przekazuję dane',
+      paragraphs: [
+        'Nie sprzedaję danych i nie wysyłam newslettera. Dane trafiają tylko do usług, bez których strona i formularz nie działają:',
+      ],
+      items: [
+        'Vercel Inc. — hosting strony i obsługa formularza.',
+        'Telegram — powiadomienie o nowym zapytaniu na moim telefonie.',
+        'Resend — przesłanie zapytania na moją skrzynkę e-mail.',
+      ],
+      link: null,
+    },
+    {
+      id: 'transfer',
+      title: 'Przekazywanie danych poza EOG',
+      paragraphs: [
+        'Część tych usług działa poza Europejskim Obszarem Gospodarczym, m.in. w USA. Dane są wtedy przekazywane na podstawie decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony (EU-U.S. Data Privacy Framework) albo standardowych klauzul umownych zatwierdzonych przez Komisję.',
+      ],
+      items: [],
+      link: null,
+    },
+    {
+      id: 'okres',
+      title: 'Jak długo przechowuję dane',
+      paragraphs: [],
+      items: [
+        'Zapytanie, po którym nie zaczęliśmy współpracy — do 6 miesięcy od ostatniego kontaktu.',
+        'Dane klienta — przez czas trwania umowy, a potem przez okres przedawnienia roszczeń i tak długo, jak wymagają tego przepisy podatkowe.',
+        'Logi serwera — przez krótki okres ustalony przez dostawcę hostingu.',
+      ],
+      link: null,
+    },
+    {
+      id: 'prawa',
+      title: 'Twoje prawa',
+      paragraphs: [
+        'Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia. Możesz też wnieść sprzeciw wobec przetwarzania opartego na moim prawnie uzasadnionym interesie.',
+        'Jeśli uważasz, że przetwarzam dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).',
+      ],
+      items: [],
+      link: null,
+    },
+    {
+      id: 'dobrowolnosc',
+      title: 'Czy muszę podać dane',
+      paragraphs: [
+        'Podanie danych jest dobrowolne, ale bez imienia i sposobu kontaktu nie będę mógł odpowiedzieć na zapytanie. Nie podejmuję wobec Ciebie zautomatyzowanych decyzji i nie profiluję Cię.',
+      ],
+      items: [],
+      link: null,
+    },
+    {
+      id: 'cookies',
+      title: 'Pliki cookies',
+      paragraphs: [
+        'Strona nie używa plików cookies, narzędzi analitycznych ani reklamowych i nie zapisuje niczego na Twoim urządzeniu. Jeśli to się zmieni, zaktualizuję tę politykę i poproszę o zgodę tam, gdzie jest wymagana.',
+      ],
+      items: [],
+      link: null,
+    },
   ],
 } as const;
