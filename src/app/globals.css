@@ -58,6 +58,30 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+  Sticky-шапка перекриває верх в'юпорту: scroll-padding не дає їй ховати
+  ні секцію після переходу за якорем, ні елемент у фокусі при навігації з клавіатури.
+*/
+:root {
+  --header-height: 66px;
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --header-height: 112px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  :root {
+    --header-height: 78px;
+  }
+}
+
+html {
+  scroll-padding-top: var(--header-height);
+}
+
 section[id] {
   scroll-margin-top: 28px;
 }

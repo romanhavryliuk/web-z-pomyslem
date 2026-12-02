@@ -12,6 +12,8 @@ export const meta = {
 export const nav = {
   logo: 'web z pomysłem',
   ariaLabel: 'Główna nawigacja',
+  // Назва кнопки не змінюється: стан «відкрито/закрито» передає aria-expanded.
+  menuLabel: 'Menu',
   links: [
     // «/#…», а не «#…»: шапка є й на сторінці політики, звідки якір має вести на головну.
     { label: 'Usługi i ceny', href: '/#uslugi' },
