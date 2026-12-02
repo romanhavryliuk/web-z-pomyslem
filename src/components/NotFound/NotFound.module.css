@@ -10,18 +10,18 @@
 .code {
   color: var(--color-terra);
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 72px;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--display-tracking);
 }
 
 .title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 32px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: var(--h1-size);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
 }
 
 .text {
@@ -64,10 +64,6 @@
   .code {
     font-size: 120px;
   }
-
-  .title {
-    font-size: 44px;
-  }
 }
 
 @media screen and (min-width: 1440px) {
@@ -78,9 +74,5 @@
 
   .code {
     font-size: 160px;
-  }
-
-  .title {
-    font-size: 56px;
   }
 }

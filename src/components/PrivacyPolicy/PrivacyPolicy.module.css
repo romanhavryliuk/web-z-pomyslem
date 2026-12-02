@@ -30,8 +30,8 @@
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 34px;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
 }
 
 .updated {
@@ -59,7 +59,7 @@
   font-weight: 500;
   font-size: 22px;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--display-tracking);
 }
 
 .number {

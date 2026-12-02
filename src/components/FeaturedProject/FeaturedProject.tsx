@@ -59,20 +59,10 @@ export const FeaturedProject = () => {
             </div>
           ))}
         </dl>
-        <ul className={css.tech}>
-          {featuredProject.tech.map((item) => (
-            <li key={item} className={css.techItem}>
-              {item}
-            </li>
-          ))}
-        </ul>
         <div className={css.actions}>
           <Button href={featuredProject.demo.href} size="md">
             {featuredProject.demo.label}
           </Button>
-          <a href={featuredProject.code.href} className={css.codeLink}>
-            {featuredProject.code.label}
-          </a>
         </div>
       </div>
     </article>

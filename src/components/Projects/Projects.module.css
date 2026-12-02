@@ -20,7 +20,8 @@
 .otherTitle {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 22px;
+  font-size: var(--h3-size);
+  line-height: var(--display-leading);
 }
 
 .grid {

@@ -14,9 +14,9 @@
 .title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 34px;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: var(--h2-size);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
 }
 
 .lead,
@@ -37,10 +37,4 @@
 .dark .lead,
 .dark .leadWide {
   color: var(--color-on-dark-muted);
-}
-
-@media screen and (min-width: 1440px) {
-  .title {
-    font-size: 56px;
-  }
 }

@@ -23,8 +23,8 @@
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 26px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
 }
 
 .description {
