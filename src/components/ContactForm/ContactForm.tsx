@@ -7,7 +7,7 @@ import { contactForm } from '@/content/pl';
 import { Button } from '@/components/Button';
 import {
   CONTACT_LIMITS,
-  FORM_STARTED_AT_FIELD,
+  FORM_FILL_TIME_FIELD,
   INITIAL_CONTACT_STATE,
   type ContactFormState,
 } from '@/lib/contactFormState';
@@ -40,15 +40,25 @@ export const ContactForm = () => {
   const { values, fieldErrors } = state;
   const nameRef = useRef<HTMLInputElement>(null);
   const contactRef = useRef<HTMLInputElement>(null);
-  const startedAtRef = useRef<HTMLInputElement>(null);
+  const fillTimeRef = useRef<HTMLInputElement>(null);
+  const startedAtRef = useRef<number | null>(null);
 
-  // Час, коли форма стала доступна. Сервер відсіює надто швидкі відправки (боти).
-  // Залежність від state: після відправки React скидає поля форми, тож час ставимо знову.
+  // Відлік заповнення — з появи форми й заново лише після успішної відправки.
+  // Після помилки валідації таймер не скидаємо: інакше швидкий повторний клік
+  // сервер прийняв би за бота й показав фейковий «успіх».
   useEffect(() => {
-    if (startedAtRef.current) {
-      startedAtRef.current.value = String(Date.now());
+    if (state.status === 'idle' || state.status === 'success') {
+      startedAtRef.current = performance.now();
     }
   }, [state]);
+
+  // Тривалість рахуємо в момент відправки: React читає FormData вже після onSubmit.
+  const handleSubmit = () => {
+    if (fillTimeRef.current && startedAtRef.current !== null) {
+      const fillTimeMs = performance.now() - startedAtRef.current;
+      fillTimeRef.current.value = String(Math.round(fillTimeMs));
+    }
+  };
 
   // Після серверної валідації фокус — на перше поле з помилкою, щоб її одразу почули й побачили.
   useEffect(() => {
@@ -74,6 +84,7 @@ export const ContactForm = () => {
       aria-label={contactForm.ariaLabel}
       className={css.form}
       action={formAction}
+      onSubmit={handleSubmit}
       noValidate
     >
       <div className={css.row}>
@@ -183,11 +194,7 @@ export const ContactForm = () => {
           autoComplete="off"
         />
       </div>
-      <input
-        ref={startedAtRef}
-        type="hidden"
-        name={FORM_STARTED_AT_FIELD}
-      />
+      <input ref={fillTimeRef} type="hidden" name={FORM_FILL_TIME_FIELD} />
 
       <p className={css.consent}>
         {consent.before}
