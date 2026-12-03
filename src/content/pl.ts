@@ -331,7 +331,7 @@ export const faq = [
     id: 'sam',
     question: 'Pracujesz sam? Co, jeśli zachorujesz?',
     answer:
-      'Tak, rozmawiasz z osobą, która pisze kod. Domena i hosting są na Twoje dane, a komplet plików strony przekazuję Tobie, więc stronę zawsze może przejąć ktoś inny.',
+      'Tak, rozmawiasz z osobą, która pisze kod. Jeśli zachoruję, od razu dam Ci znać i razem ustalimy nowy termin — postęp i tak widzisz na bieżąco pod linkiem testowym. Domena i hosting są na Twoje dane, a komplet plików strony przekazuję Tobie, więc stronę zawsze może przejąć ktoś inny.',
   },
   {
     id: 'faktura',
@@ -355,7 +355,8 @@ export const faq = [
     id: 'wlasnosc',
     question: 'Czy strona będzie moja?',
     answer:
-      'Tak. Domenę kupujesz na swoje dane, a po odbiorze dostajesz cały kod. Opieka jest opcjonalna.',
+      // Без «Tak» і обіцянки прав: перехід прав потребує письмової umowy (art. 53 pr. aut.) — шаблону ще немає.
+      'Domenę kupujesz na swoje dane, a po odbiorze przekazuję Ci komplet plików strony. Wszystkie warunki zapisujemy na piśmie w wycenie, zanim cokolwiek zapłacisz. Opieka jest opcjonalna.',
   },
   {
     id: 'platnosc',
