@@ -12,10 +12,13 @@ const TELEGRAM_HREF = `https://t.me/${TELEGRAM_HANDLE}`;
 const PHONE_HREF = `tel:+${PHONE_DIGITS}`;
 const EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
 
+// Ціни, що стоять і в картках послуг, і в title/description: міняти лише тут.
+const LANDING_PRICE = 'od 800 zł';
+const COMPANY_PRICE = 'od 2 500 zł';
+
 export const meta = {
-  title: 'Strony internetowe dla firm i specjalistów — web z pomysłem',
-  description:
-    'Strony internetowe, wizytówki i boty na Telegramie dla firm i specjalistów. Zdalnie w całej Polsce. Stała cena przed startem, na start tylko 30% zaliczki.',
+  title: `Strony internetowe dla firm ${LANDING_PRICE} — web z pomysłem`,
+  description: `Landing page i strona wizytówka ${LANDING_PRICE}, strona firmowa ${COMPANY_PRICE}. Stała cena na piśmie, 30% zaliczki, odpowiedź w 24 h. Zdalnie w całej Polsce.`,
   skipLink: 'Przejdź do treści',
 } as const;
 
@@ -101,7 +104,7 @@ export const services = [
       'Wersja mobilna i podstawowe SEO',
       'Formularz z powiadomieniem na e-mail',
     ],
-    price: 'od 800 zł',
+    price: LANDING_PRICE,
     time: '7–⁠14 dni',
     cta: 'Wyceń landing →',
   },
@@ -115,7 +118,7 @@ export const services = [
       'Mapa, lokalne SEO i pomoc z profilem firmy w Google',
       'Panel do edycji tekstów i zdjęć',
     ],
-    price: 'od 2 500 zł',
+    price: COMPANY_PRICE,
     time: '2–⁠4 tygodnie',
     cta: 'Wyceń stronę →',
   },
