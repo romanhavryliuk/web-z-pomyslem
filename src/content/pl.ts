@@ -31,6 +31,7 @@ export const nav = {
     { label: 'Jak pracuję', href: '/#proces' },
     { label: 'FAQ', href: '/#faq' },
   ],
+  cta: { label: 'Wyceń projekt', href: '/#kontakt' },
 } as const;
 
 export const hero = {

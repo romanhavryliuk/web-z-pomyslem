@@ -25,6 +25,14 @@
     visibility 0s linear var(--motion-normal);
 }
 
+/* Над hero: не перекриває кнопку hero і не ловить кліки, але лишається в Tab-порядку
+   й показується, щойно фокус усередині. */
+.isTucked:not(:focus-within) {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
 .menu {
   display: flex;
   flex-direction: column;

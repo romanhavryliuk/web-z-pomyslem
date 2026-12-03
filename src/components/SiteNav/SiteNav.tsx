@@ -9,7 +9,6 @@ const PANEL_ID = 'site-menu';
 const DESKTOP_NAV_QUERY = '(min-width: 768px)';
 
 // Кнопка-бургер і панель меню. З 768 панель стає частиною сітки шапки, кнопка ховається.
-// CTA в шапці свідомо немає: «Wyceń projekt» є в hero і в кожній картці послуг.
 export const SiteNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -24,12 +23,20 @@ export const SiteNav = () => {
       toggleRef.current?.focus();
     };
 
+    const isInsideMenu = (target: EventTarget | null) =>
+      target instanceof Node &&
+      Boolean(
+        panelRef.current?.contains(target) ||
+        toggleRef.current?.contains(target),
+      );
+
     const handlePointerDown = (event: PointerEvent) => {
-      if (!(event.target instanceof Node)) return;
-      const isInside =
-        panelRef.current?.contains(event.target) ||
-        toggleRef.current?.contains(event.target);
-      if (!isInside) setIsOpen(false);
+      if (!isInsideMenu(event.target)) setIsOpen(false);
+    };
+
+    // Tab з останнього пункту веде фокус на сторінку — меню закривається (WAI-ARIA APG, disclosure navigation).
+    const handleFocusIn = (event: FocusEvent) => {
+      if (!isInsideMenu(event.target)) setIsOpen(false);
     };
 
     // З 768 бургер зникає; без цього після звуження вікна меню знову було б розкрите.
@@ -40,10 +47,12 @@ export const SiteNav = () => {
 
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('focusin', handleFocusIn);
     desktopNav.addEventListener('change', handleBreakpointChange);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('focusin', handleFocusIn);
       desktopNav.removeEventListener('change', handleBreakpointChange);
     };
   }, [isOpen]);

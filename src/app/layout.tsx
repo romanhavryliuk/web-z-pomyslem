@@ -15,12 +15,21 @@ const onest = Onest({
 
 // Варіативний серифний шрифт заголовків. SOFT — «м'якість» засічок (тепліший вигляд).
 // Вісь opsz свідомо не підключаємо: вона подвоює вагу файлів (~505 → ~264 КБ),
-// а на заголовках різниця ледь помітна. Курсив — для акценту в H1.
+// а на заголовках різниця ледь помітна.
 const fraunces = Fraunces({
   subsets: ['latin', 'latin-ext'],
-  style: ['normal', 'italic'],
   axes: ['SOFT'],
   variable: '--font-fraunces',
+});
+
+// Курсив — лише для акценту в H1 (2 слова). Окремо й без preload: інакше його файли
+// конкурують за мережу з прямим накресленням, від якого залежить LCP (текст H1).
+const frauncesItalic = Fraunces({
+  subsets: ['latin', 'latin-ext'],
+  style: 'italic',
+  axes: ['SOFT'],
+  variable: '--font-fraunces-italic',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -40,7 +49,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="pl" className={`${onest.variable} ${fraunces.variable}`}>
+    <html
+      lang="pl"
+      className={`${onest.variable} ${fraunces.variable} ${frauncesItalic.variable}`}
+    >
       <body>
         <a href="#tresc" className="skip-link">
           {meta.skipLink}

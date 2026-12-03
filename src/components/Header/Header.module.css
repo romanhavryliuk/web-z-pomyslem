@@ -18,6 +18,12 @@
   padding-bottom: 10px;
 }
 
+/* До 1440 у шапці без CTA — він є в hero і в бульбашці.
+   Складений селектор — щоб display перебив .button незалежно від порядку CSS-чанків. */
+.inner .cta {
+  display: none;
+}
+
 @media screen and (min-width: 768px) {
   .inner {
     gap: 0 24px;
@@ -28,7 +34,16 @@
 
 @media screen and (min-width: 1440px) {
   .inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
     padding-top: 16px;
     padding-bottom: 16px;
+  }
+
+  /* CTA лише з 1440: до того .container має 768px, і лого + 4 пункти меню + кнопка
+     не влазять — лого ламається у два рядки, шапка росте на ~11px. */
+  .inner .cta {
+    display: inline-flex;
+    grid-column: 3;
+    grid-row: 1;
   }
 }

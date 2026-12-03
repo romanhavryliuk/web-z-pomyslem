@@ -7,6 +7,8 @@ import css from './QuickContact.module.css';
 
 const MENU_ID = 'quick-contact-menu';
 const HIDE_ROOT_MARGIN = '0px 0px -35% 0px';
+// id секції hero (Hero.tsx) — там своя кнопка «Wyceń projekt», яку бульбашка перекривала на 320–375.
+const HERO_ID = 'top';
 
 const CHANNEL_CLASS: Record<string, string> = {
   whatsapp: css.whatsapp,
@@ -18,17 +20,22 @@ const CHANNEL_CLASS: Record<string, string> = {
 // Плаваюча кнопка-бульбашка з меню каналів.
 // Ховається, коли на екрані секція «Kontakt» або футер: там ті самі канали,
 // і кнопка не перекриває форму чи копірайт унизу сторінки.
+// Над hero лише «прибрана» (isTucked): невидима для миші, але з'являється, коли на неї
+// приходить фокус з клавіатури — у DOM вона стоїть одразу після шапки (page.tsx).
 export const QuickContact = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const [isTucked, setIsTucked] = useState(false);
   const wrapperRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const targets = [
+    const hero = document.getElementById(HERO_ID);
+    const hideTargets = [
       document.getElementById(contact.id),
       document.querySelector('footer'),
     ].filter((target): target is HTMLElement => target !== null);
+    const targets = hero ? [hero, ...hideTargets] : hideTargets;
     if (targets.length === 0) return;
 
     const visibleTargets = new Set<Element>();
@@ -42,8 +49,11 @@ export const QuickContact = () => {
             visibleTargets.delete(entry.target);
           }
         }
-        const shouldHide = visibleTargets.size > 0;
+        const shouldHide = hideTargets.some((target) =>
+          visibleTargets.has(target),
+        );
         setIsHidden(shouldHide);
+        setIsTucked(hero !== null && visibleTargets.has(hero));
         if (shouldHide) setIsOpen(false);
       },
       { rootMargin: HIDE_ROOT_MARGIN },
@@ -85,7 +95,7 @@ export const QuickContact = () => {
     <nav
       ref={wrapperRef}
       aria-label={quickContact.ariaLabel}
-      className={`${css.wrapper} ${isHidden ? css.isHidden : ''}`}
+      className={`${css.wrapper} ${isHidden ? css.isHidden : ''} ${isTucked ? css.isTucked : ''}`}
     >
       <ul
         id={MENU_ID}

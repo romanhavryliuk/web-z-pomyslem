@@ -1,8 +1,8 @@
+// Лише сервер: модуль тягне zod, тому клієнтська форма його не імпортує.
+import 'server-only';
 import { z } from 'zod';
 import { contactForm } from '@/content/pl';
 import { CONTACT_LIMITS } from '@/lib/contactFormState';
-
-// Лише сервер: модуль тягне zod, тому клієнтська форма його не імпортує.
 
 const MIN_PHONE_DIGITS = 9;
 const PHONE_PATTERN = /^\+?[\d\s()-]+$/;

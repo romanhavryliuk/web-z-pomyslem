@@ -1,7 +1,8 @@
+// Серверний модуль: імпортується лише з Server Action, ключі в браузер не потрапляють.
+// server-only перетворює випадковий імпорт у клієнтський компонент на помилку збірки.
+import 'server-only';
 import { contactForm } from '@/content/pl';
 import { isContactEmail, type ContactLead } from '@/lib/contactSchema';
-
-// Серверний модуль: імпортується лише з Server Action, ключі в браузер не потрапляють.
 
 const TELEGRAM_API_URL = 'https://api.telegram.org';
 const RESEND_API_URL = 'https://api.resend.com/emails';
