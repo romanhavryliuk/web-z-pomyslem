@@ -1,5 +1,6 @@
 import { footer } from '@/content/pl';
 import { FooterIllustration } from '@/components/FooterIllustration';
+import { ConsentSettingsButton } from '@/components/ConsentSettingsButton';
 import css from './Footer.module.css';
 
 export const Footer = () => {
@@ -46,6 +47,9 @@ export const Footer = () => {
                 </a>
               </li>
             ))}
+            <li>
+              <ConsentSettingsButton className={css.legalButton} />
+            </li>
           </ul>
         </div>
       </div>

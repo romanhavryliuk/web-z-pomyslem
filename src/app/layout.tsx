@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Fraunces, Onest } from 'next/font/google';
 import { meta, nav } from '@/content/pl';
 import { SITE_LOCALE, SITE_URL } from '@/lib/site';
+import { ConsentBanner } from '@/components/ConsentBanner';
+import { PlerdyScript } from '@/components/PlerdyScript';
 import './globals.css';
 
 // next/font завантажує шрифти під час білду й віддає з нашого домену —
@@ -57,7 +59,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <a href="#tresc" className="skip-link">
           {meta.skipLink}
         </a>
+        {/* Одразу після skip-link: читач екрана почує плашку до вмісту сторінки. */}
+        <ConsentBanner />
         {children}
+        <PlerdyScript />
       </body>
     </html>
   );
