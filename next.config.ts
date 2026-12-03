@@ -4,15 +4,18 @@ const isDev = process.env.NODE_ENV !== 'production';
 
 // CSP без nonce: сторінки статичні (SSG), а nonce вимагає рендеру на кожен запит.
 // Тому 'unsafe-inline' для скриптів — Next вставляє інлайн-скрипти гідрації, а ми — JSON-LD.
-// Зовнішніх скриптів, шрифтів і картинок сайт не має; форму обробляє власний Server Action.
+// Єдиний зовнішній скрипт — Plerdy, і він вантажиться лише після згоди (ConsentBanner).
+// Шрифти й картинки свої; форму обробляє власний Server Action.
 // У dev React потребує eval, а HMR — WebSocket.
+const PLERDY_ORIGIN = 'https://a.plerdy.com';
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' ${PLERDY_ORIGIN}${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
+  `connect-src 'self' ${PLERDY_ORIGIN}${isDev ? ' ws: wss:' : ''}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

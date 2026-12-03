@@ -1,0 +1,55 @@
+/* Над бульбашкою QuickContact (z-index 15), нижче шапки (20). */
+.banner {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: calc(16px + env(safe-area-inset-left));
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1.5px solid var(--color-line);
+  border-radius: 24px;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-clay);
+}
+
+.banner:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.text {
+  color: var(--color-text-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.link {
+  color: var(--color-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.action {
+  flex: 1 1 0;
+}
+
+/* З 768 плашка компактна й ліворуч: праворуч лишається місце для бульбашки. */
+@media screen and (min-width: 768px) {
+  .banner {
+    right: auto;
+    max-width: 520px;
+  }
+
+  .action {
+    flex: 0 0 auto;
+  }
+}

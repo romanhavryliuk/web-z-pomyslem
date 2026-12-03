@@ -539,11 +539,24 @@ export const footer = {
   ],
   copyright:
     '© 2026 web z pomysłem — strony internetowe i boty na Telegramie dla firm i specjalistów.',
-  // Сторінки cookies немає: сайт нічого не зберігає на пристрої (ст. 399 PKE).
-  // Повернути посилання, якщо з'явиться аналітика, карти чи вбудоване відео.
+  // Окремої сторінки cookies немає: усе описано в політиці, а вибір змінює
+  // кнопка «Ustawienia cookies» (ConsentSettingsButton) поруч із цими посиланнями.
   legalLinks: [
     { label: 'Polityka prywatności', href: '/polityka-prywatnosci' },
   ],
+} as const;
+
+// Плашка згоди на аналітику Plerdy (ConsentBanner) і кнопка у футері.
+export const consentBanner = {
+  ariaLabel: 'Zgoda na analitykę',
+  text: 'Za Twoją zgodą używam narzędzia Plerdy, żeby zobaczyć, gdzie klikasz i jak przewijasz stronę — to pomaga mi ją ulepszać. Bez zgody strona działa tak samo.',
+  policyLink: {
+    label: 'Polityka prywatności',
+    href: '/polityka-prywatnosci#cookies',
+  },
+  rejectLabel: 'Odrzucam',
+  acceptLabel: 'Akceptuję',
+  settingsLabel: 'Ustawienia cookies',
 } as const;
 
 // Сторінка /polityka-prywatnosci (RODO, ст. 13).
@@ -575,7 +588,7 @@ export const privacyPolicy = {
       'Jakie dane zbiera strona web z pomysłem, po co, komu je przekazuję i jakie masz prawa.',
   },
   title: 'Polityka prywatności',
-  updated: 'Ostatnia aktualizacja: 2 grudnia 2026 r.',
+  updated: 'Ostatnia aktualizacja: 3 grudnia 2026 r.',
   lead: 'Ta strona wyjaśnia, co dzieje się z Twoimi danymi, kiedy piszesz do mnie przez formularz albo bezpośrednio. Zbieram tylko to, czego potrzebuję, żeby odpowiedzieć i przygotować wycenę.',
   backLink: { label: '← Wróć na stronę główną', href: '/' },
   sections: [
@@ -597,6 +610,7 @@ export const privacyPolicy = {
         'Z formularza: imię, e-mail lub numer telefonu, wybrane usługi i treść wiadomości.',
         'Gdy piszesz lub dzwonisz bezpośrednio (e-mail, telefon, WhatsApp, Telegram): dane, które sam podasz, w tym numer telefonu lub nazwę konta.',
         'Automatycznie: hosting zapisuje w logach serwera adres IP, typ przeglądarki i czas wizyty.',
+        'Tylko za Twoją zgodą: jak korzystasz ze strony — kliknięcia, przewijanie, ruch kursora, typ urządzenia i przeglądarki. Zbiera je narzędzie Plerdy.',
       ],
       link: null,
     },
@@ -608,6 +622,7 @@ export const privacyPolicy = {
         'Odpowiedź na zapytanie i przygotowanie wyceny — to działania przed zawarciem umowy, podejmowane na Twoje żądanie (art. 6 ust. 1 lit. b RODO).',
         'Ochrona strony przed spamem i nadużyciami, w tym ograniczenie liczby wysyłanych zapytań — mój prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).',
         'Jeśli zaczniemy współpracę: realizacja umowy (art. 6 ust. 1 lit. b RODO) i obowiązki podatkowe (art. 6 ust. 1 lit. c RODO).',
+        'Analiza, jak odwiedzający korzystają ze strony, żeby ją ulepszać — na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO). Zgodę możesz w każdej chwili wycofać przyciskiem „Ustawienia cookies” na dole strony. Wycofanie nie wpływa na zgodność z prawem przetwarzania sprzed jej wycofania.',
       ],
       link: null,
     },
@@ -621,9 +636,12 @@ export const privacyPolicy = {
         'Vercel Inc. — hosting strony i obsługa formularza.',
         'Telegram — powiadomienie o nowym zapytaniu na moim telefonie.',
         'Resend — przesłanie zapytania na moją skrzynkę e-mail.',
+        'Plerdy — analiza kliknięć i przewijania strony, tylko po Twojej zgodzie.',
       ],
       link: null,
     },
+    // Де Plerdy зберігає дані й на якій підставі передає за межі ЄЕЗ, у відкритих
+    // джерелах не знайдено. Уточнити в Plerdy (DPA) і, якщо треба, дописати сюди.
     {
       id: 'transfer',
       title: 'Przekazywanie danych poza EOG',
@@ -641,6 +659,7 @@ export const privacyPolicy = {
         'Zapytanie, po którym nie zaczęliśmy współpracy — do 6 miesięcy od ostatniego kontaktu.',
         'Dane klienta — przez czas trwania umowy, a potem przez okres przedawnienia roszczeń i tak długo, jak wymagają tego przepisy podatkowe.',
         'Logi serwera — przez krótki okres ustalony przez dostawcę hostingu.',
+        'Dane z Plerdy — przez okres przechowywania ustawiony w moim koncie Plerdy. Po wycofaniu zgody nie zbieram nowych danych.',
       ],
       link: null,
     },
@@ -667,7 +686,9 @@ export const privacyPolicy = {
       id: 'cookies',
       title: 'Pliki cookies',
       paragraphs: [
-        'Strona nie używa plików cookies, narzędzi analitycznych ani reklamowych i nie zapisuje niczego na Twoim urządzeniu. Jeśli to się zmieni, zaktualizuję tę politykę i poproszę o zgodę tam, gdzie jest wymagana.',
+        'Bez Twojej zgody strona zapisuje w przeglądarce tylko informację o Twoim wyborze w okienku zgody — to niezbędne, żeby nie pytać Cię na każdej stronie. Nie używam narzędzi reklamowych.',
+        'Jeśli klikniesz „Akceptuję”, uruchamiam Plerdy — narzędzie analityczne, które zapisuje w przeglądarce identyfikator i dane o tym, jak korzystasz ze strony (w plikach cookies lub w pamięci przeglądarki). Jeśli klikniesz „Odrzucam”, Plerdy się nie uruchamia.',
+        'Swój wybór możesz zmienić w każdej chwili przyciskiem „Ustawienia cookies” na dole strony.',
       ],
       items: [],
       link: null,

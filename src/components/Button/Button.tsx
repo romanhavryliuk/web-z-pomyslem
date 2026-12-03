@@ -10,6 +10,7 @@ type ButtonProps = {
   size?: ButtonSize;
   className?: string;
   isDisabled?: boolean;
+  onClick?: () => void;
 };
 
 export const Button = ({
@@ -19,6 +20,7 @@ export const Button = ({
   size = 'md',
   className,
   isDisabled = false,
+  onClick,
 }: ButtonProps) => {
   const classes = [css.button, css[size], className].filter(Boolean).join(' ');
 
@@ -31,7 +33,12 @@ export const Button = ({
   }
 
   return (
-    <button type={type} className={classes} disabled={isDisabled}>
+    <button
+      type={type}
+      className={classes}
+      disabled={isDisabled}
+      onClick={onClick}
+    >
       {children}
     </button>
   );

@@ -91,6 +91,19 @@
   color: var(--color-muted);
 }
 
+/* Виглядає як посилання поруч. Кнопка — inline-block, тож від'ємний margin
+   компенсує padding і рядок не стає вищим. */
+.legalButton {
+  margin-block: -13px;
+  padding: 13px 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 @media screen and (min-width: 768px) {
   .logo {
     font-size: 49px;
