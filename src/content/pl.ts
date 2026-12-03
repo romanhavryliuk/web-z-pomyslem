@@ -52,7 +52,7 @@ export const hero = {
   priceSeparator: ' · ',
   primaryCta: { label: 'Wyceń projekt →', href: '#kontakt' },
   secondaryCta: { label: 'Zobacz projekty ↓', href: '#projekty' },
-  note: 'Odpowiadam do 24 h w dni robocze · wycena na piśmie gratis',
+  note: 'Odpowiadam w ciągu 24 h w dni robocze · wycena na piśmie gratis',
   imageAlt:
     'Duża żarówka w stylu retro ze świecącym żarnikiem, w mosiężnej oprawie na terakotowej podstawie',
   visualCaption: 'Od pierwszej iskry do działającej strony.',
@@ -62,10 +62,12 @@ export const trustBar = {
   ariaLabel: 'Co obiecuję',
   items: [
     { id: 'price', text: 'Stała cena na piśmie' },
-    { id: 'reply', text: 'Odpowiadam do 24 h w dni robocze' },
+    { id: 'reply', text: 'Odpowiadam w ciągu 24 h w dni robocze' },
     { id: 'deposit', text: 'Na start tylko 30% zaliczki' },
-    { id: 'ownership', text: 'Domena na Twoje dane, kod na własność' },
-    { id: 'speed', text: 'Szybko otwiera się na telefonie' },
+    // Без «kod na własność»: перехід майнових прав потребує письмової umowy (art. 53 pr. aut.).
+    // Повернути, коли буде шаблон umowy з переходом прав.
+    { id: 'ownership', text: 'Domena na Twoje dane, pliki strony u Ciebie' },
+    { id: 'speed', text: 'Strona szybko działa na telefonie' },
     { id: 'languages', text: 'Po polsku i po ukraińsku' },
   ],
 } as const;
@@ -74,15 +76,15 @@ export const servicesSection = {
   id: 'uslugi',
   eyebrow: 'Usługi i ceny',
   title: 'Co mogę dla Ciebie zrobić',
-  lead: 'Cztery usługi z ceną „od” podaną z góry. To kwoty końcowe, bez ukrytych dopłat. Dokładną sumę zapisujemy w wycenie, zanim cokolwiek zapłacisz.',
+  lead: 'Cztery usługi z ceną startową podaną z góry, bez ukrytych dopłat. Dokładną sumę zapisujemy w wycenie, zanim cokolwiek zapłacisz.',
   forWhomLabel: 'Dla kogo:',
   // Дату оновлювати разом із цінами.
   pricesUpdated: 'Ceny aktualne na grudzień 2026.',
   notIncluded:
     'Poza ceną: domena (zwykle 50–⁠100 zł rocznie) i hosting do wyboru: darmowy (Cloudflare lub Netlify, 0 zł) albo polski, jeśli wolisz (zwykle 100–⁠300 zł rocznie). Płatne zdjęcia czy wtyczki — tylko jeśli będą potrzebne. Ich koszt zawsze podaję w wycenie.',
   firstClients: {
-    title: 'Program na start: 3 miejsca z rabatem −30%.',
-    text: 'Buduję portfolio z prawdziwymi firmami. W zamian za rabat proszę o szczerą opinię i zgodę na pokazanie Twojej strony jako przykładu.',
+    title: 'Program na start: 3 miejsca z rabatem 30%.',
+    text: 'Buduję portfolio na realnych projektach. W zamian za rabat proszę o szczerą opinię i zgodę na pokazanie Twojej strony jako przykładu.',
   },
 } as const;
 
@@ -205,7 +207,7 @@ export const featuredProject = {
     {
       id: 'tracking',
       value: '0',
-      label: 'cookies — bez okienka zgody na wejściu',
+      label: 'cookies — bez wyskakującego okienka zgody',
     },
   ],
 } as const;
@@ -278,13 +280,13 @@ export const processSection = {
       id: 'projekt',
       label: 'Krok 2 · zwykle 2–⁠4 dni',
       title: 'Projekt',
-      text: 'Makieta i styl, 2 rundy poprawek, zanim napiszę kod. Nie pasuje? Kończymy, a płacisz tylko 30% zaliczki.',
+      text: 'Makieta i styl, 2 rundy poprawek, zanim napiszę kod. Nie pasuje? Kończymy — zapłacisz tylko 30% zaliczki.',
     },
     {
       id: 'kodowanie',
       label: 'Krok 3 · zwykle 1–⁠2 tygodnie',
       title: 'Kodowanie',
-      text: 'Postęp widzisz na bieżąco pod roboczym linkiem.',
+      text: 'Postęp widzisz na bieżąco pod linkiem testowym.',
     },
     {
       id: 'start',
@@ -329,7 +331,7 @@ export const faq = [
     id: 'sam',
     question: 'Pracujesz sam? Co, jeśli zachorujesz?',
     answer:
-      'Tak, rozmawiasz z osobą, która pisze kod. Domena i hosting są na Twoje dane, a kod należy do Ciebie, więc stronę zawsze może przejąć ktoś inny.',
+      'Tak, rozmawiasz z osobą, która pisze kod. Domena i hosting są na Twoje dane, a komplet plików strony przekazuję Tobie, więc stronę zawsze może przejąć ktoś inny.',
   },
   {
     id: 'faktura',
@@ -365,7 +367,7 @@ export const faq = [
     id: 'zdalnie',
     question: 'Pracujesz tylko lokalnie?',
     answer:
-      'Nie, pracuję zdalnie z klientami z całej Polski. Rozmawiamy online albo przez telefon, a postęp widzisz pod roboczym linkiem.',
+      'Nie, pracuję zdalnie z klientami z całej Polski. Rozmawiamy online albo przez telefon, a postęp widzisz pod linkiem testowym.',
   },
 ] as const;
 
@@ -374,7 +376,7 @@ export const contact = {
   // Один проєкт за раз: якість + ліміт działalności nierejestrowanej — 10 813,50 zł доходу на квартал (2026).
   status: 'Przyjmuję zapytania · 1 projekt naraz',
   title: 'Bezpłatna wycena albo mini-audyt Twojej strony',
-  text: 'Napisz kilka słów o firmie. Odpowiem do 24 h w dni robocze z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
+  text: 'Napisz kilka słów o firmie. Odpowiem w ciągu 24 h w dni robocze z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
   // Заглушки в [дужках] Роман заповнює сам.
   // Порядок: спершу канали, якими користується більшість поляків, Telegram — останнім.
   channels: [
@@ -480,13 +482,13 @@ export const contactForm = {
     after: '.',
   },
   submit: 'Wyślij zapytanie',
-  note: 'Odpowiadam do 24 h w dni robocze.',
+  note: 'Odpowiadam w ciągu 24 h w dni robocze.',
   // Приховане поле-пастка для ботів (honeypot). Людина його не бачить.
   honeypotLabel: 'Nie wypełniaj tego pola',
   // Повідомлення Server Action sendContact. Потребують вичитки носієм.
   messages: {
     sending: 'Wysyłam…',
-    success: 'Dziękuję! Twoje zapytanie dotarło. Odpowiem do 24 h w dni robocze.',
+    success: 'Dziękuję! Twoje zapytanie dotarło. Odpowiem w ciągu 24 h w dni robocze.',
     error:
       'Coś poszło nie tak. Spróbuj ponownie albo napisz na WhatsAppie lub e-mailem.',
     rateLimited: 'Za dużo prób. Spróbuj ponownie za kilka minut.',
@@ -553,7 +555,7 @@ export const notFound = {
 export const errorPage = {
   code: 'Ups',
   title: 'Coś poszło nie tak',
-  text: 'Strona nie załadowała się poprawnie. Spróbuj ponownie albo napisz do mnie na WhatsApp lub e-mail — odpowiem do 24 h w dni robocze.',
+  text: 'Strona nie załadowała się poprawnie. Spróbuj ponownie albo napisz do mnie na WhatsApp lub e-mail — odpowiem w ciągu 24 h w dni robocze.',
   retryLabel: 'Spróbuj ponownie',
 } as const;
 
