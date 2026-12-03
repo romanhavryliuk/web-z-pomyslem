@@ -36,6 +36,7 @@
 /* Один акцент на екран — курсив Fraunces замість жовтої плашки-маркера. */
 .marker {
   color: var(--color-terra);
+  font-family: var(--font-fraunces-italic), var(--font-display);
   font-style: italic;
   font-weight: 500;
 }

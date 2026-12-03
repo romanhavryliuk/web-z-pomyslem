@@ -18,6 +18,21 @@ const { fields, consent, messages } = contactForm;
 const NAME_ERROR_ID = 'contact-name-error';
 const CONTACT_ERROR_ID = 'contact-contact-error';
 
+type RequirementMarkProps = {
+  isRequired: boolean;
+};
+
+// «*» для обов'язкових (скрінрідер дізнається з атрибута required), «(opcjonalnie)» — для решти.
+const RequirementMark = ({ isRequired }: RequirementMarkProps) =>
+  isRequired ? (
+    <span aria-hidden="true"> *</span>
+  ) : (
+    <>
+      {' '}
+      <span className={css.optional}>{contactForm.optionalHint}</span>
+    </>
+  );
+
 const getStatusText = (state: ContactFormState, isPending: boolean) => {
   if (isPending) return messages.sending;
   switch (state.status) {
@@ -100,14 +115,14 @@ export const ContactForm = () => {
           <label htmlFor="contact-name" className={css.label}>
             <span>
               {fields.name.label}
-              <span aria-hidden="true"> *</span>
+              <RequirementMark isRequired={fields.name.isRequired} />
             </span>
             <input
               ref={nameRef}
               id="contact-name"
               name="name"
               type="text"
-              required
+              required={fields.name.isRequired}
               maxLength={CONTACT_LIMITS.name}
               autoComplete="given-name"
               placeholder={fields.name.placeholder}
@@ -127,7 +142,7 @@ export const ContactForm = () => {
           <label htmlFor="contact-contact" className={css.label}>
             <span>
               {fields.contact.label}
-              <span aria-hidden="true"> *</span>
+              <RequirementMark isRequired={fields.contact.isRequired} />
             </span>
             {/* Без autoComplete="email": поле приймає й телефон. */}
             <input
@@ -135,7 +150,7 @@ export const ContactForm = () => {
               id="contact-contact"
               name="contact"
               type="text"
-              required
+              required={fields.contact.isRequired}
               maxLength={CONTACT_LIMITS.contact}
               placeholder={fields.contact.placeholder}
               defaultValue={values.contact}
@@ -156,8 +171,8 @@ export const ContactForm = () => {
 
       <fieldset className={css.fieldset}>
         <legend className={css.legend}>
-          {fields.services.label}{' '}
-          <span className={css.optional}>{contactForm.optionalHint}</span>
+          {fields.services.label}
+          <RequirementMark isRequired={fields.services.isRequired} />
         </legend>
         <div className={css.options}>
           {fields.services.options.map((option) => (
@@ -177,12 +192,13 @@ export const ContactForm = () => {
 
       <label htmlFor="contact-message" className={css.label}>
         <span>
-          {fields.message.label}{' '}
-          <span className={css.optional}>{contactForm.optionalHint}</span>
+          {fields.message.label}
+          <RequirementMark isRequired={fields.message.isRequired} />
         </span>
         <textarea
           id="contact-message"
           name="message"
+          required={fields.message.isRequired}
           rows={2}
           maxLength={CONTACT_LIMITS.message}
           placeholder={fields.message.placeholder}

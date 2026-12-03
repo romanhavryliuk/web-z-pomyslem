@@ -112,10 +112,11 @@
   padding: 28px;
 }
 
+/* Семантично H3 (у секції «Projekty»), але візуально H2: головний проєкт сторінки. */
 .title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 26px;
+  font-size: var(--h2-size);
   line-height: var(--display-leading);
   letter-spacing: var(--display-tracking);
 }
@@ -175,9 +176,5 @@
 
   .info {
     padding: 48px;
-  }
-
-  .title {
-    font-size: 34px;
   }
 }

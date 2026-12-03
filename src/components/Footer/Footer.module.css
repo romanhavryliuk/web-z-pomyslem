@@ -55,7 +55,10 @@
   list-style: none;
 }
 
+/* Посилання inline: вертикальний padding розширює зону дотику, не зсуваючи рядки.
+   7px — рівно до сусіднього посилання (крок 35px), без накладання. */
 .link {
+  padding-block: 7px;
   color: var(--color-choco);
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -84,6 +87,7 @@
 }
 
 .legalLink {
+  padding-block: 13px;
   color: var(--color-muted);
 }
 

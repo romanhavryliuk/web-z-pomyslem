@@ -18,6 +18,8 @@ export default function Home() {
     <>
       <StructuredData />
       <Header />
+      {/* Перед main, а не в кінці: інакше Tab доходить до кнопки, коли на екрані футер, і вона вже схована. */}
+      <QuickContact />
       <main id="tresc">
         <Hero />
         <TrustBar />
@@ -30,7 +32,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <QuickContact />
       <PageMotion />
     </>
   );

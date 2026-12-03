@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
 import css from './Pill.module.css';
 
-type PillVariant = 'eyebrow' | 'status' | 'badge';
+type PillVariant = 'status' | 'badge';
 
 type PillProps = {
   children: ReactNode;
-  variant?: PillVariant;
+  variant: PillVariant;
 };
 
-export const Pill = ({ children, variant = 'eyebrow' }: PillProps) => {
+export const Pill = ({ children, variant }: PillProps) => {
   const hasDot = variant !== 'badge';
 
   return (

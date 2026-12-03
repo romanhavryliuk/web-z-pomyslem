@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { nav } from '@/content/pl';
+import { useDismissable } from '@/hooks/useDismissable';
 import css from './SiteNav.module.css';
 
 const PANEL_ID = 'site-menu';
@@ -9,28 +10,22 @@ const PANEL_ID = 'site-menu';
 const DESKTOP_NAV_QUERY = '(min-width: 768px)';
 
 // Кнопка-бургер і панель меню. З 768 панель стає частиною сітки шапки, кнопка ховається.
-// CTA в шапці свідомо немає: «Wyceń projekt» є в hero і в кожній картці послуг.
 export const SiteNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  // Tab з останнього пункту веде фокус на сторінку — меню закривається.
+  useDismissable({
+    isOpen,
+    setIsOpen,
+    insideRefs: [panelRef, toggleRef],
+    toggleRef,
+    shouldCloseOnFocusOut: true,
+  });
+
   useEffect(() => {
     if (!isOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setIsOpen(false);
-      toggleRef.current?.focus();
-    };
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!(event.target instanceof Node)) return;
-      const isInside =
-        panelRef.current?.contains(event.target) ||
-        toggleRef.current?.contains(event.target);
-      if (!isInside) setIsOpen(false);
-    };
 
     // З 768 бургер зникає; без цього після звуження вікна меню знову було б розкрите.
     const desktopNav = window.matchMedia(DESKTOP_NAV_QUERY);
@@ -38,12 +33,8 @@ export const SiteNav = () => {
       if (event.matches) setIsOpen(false);
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('pointerdown', handlePointerDown);
     desktopNav.addEventListener('change', handleBreakpointChange);
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('pointerdown', handlePointerDown);
       desktopNav.removeEventListener('change', handleBreakpointChange);
     };
   }, [isOpen]);

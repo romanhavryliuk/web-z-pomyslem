@@ -114,7 +114,10 @@
   font-size: 15px;
 }
 
+/* padding + від'ємний margin: зона дотику 44px, а вигляд і сітка не змінюються. */
 .link {
+  margin-block: -8px;
+  padding-block: 8px;
   color: var(--color-link);
   font-weight: 600;
   text-decoration: underline;

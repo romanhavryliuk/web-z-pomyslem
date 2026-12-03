@@ -6,10 +6,10 @@ import css from './FeaturedProject.module.css';
 
 const { screens, facts } = featuredProject;
 
-// На 1440 картка ділиться навпіл, нижче — на всю ширину контейнера.
+// Заміряні ширини скрінів у макеті: 375 → 244/65, 768 → 480/122, 1440 → 419/118.
 const DESKTOP_SIZES =
-  '(min-width: 1440px) 480px, (min-width: 768px) 560px, 90vw';
-const MOBILE_SIZES = '132px';
+  '(min-width: 1440px) 420px, (min-width: 768px) 480px, 65vw';
+const MOBILE_SIZES = '(min-width: 768px) 122px, 18vw';
 
 // Справжні скріни демо в рамках браузера й телефона.
 const ProjectShowcase = () => (

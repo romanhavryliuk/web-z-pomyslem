@@ -12,10 +12,13 @@ const TELEGRAM_HREF = `https://t.me/${TELEGRAM_HANDLE}`;
 const PHONE_HREF = `tel:+${PHONE_DIGITS}`;
 const EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
 
+// Ціни, що стоять і в картках послуг, і в title/description: міняти лише тут.
+const LANDING_PRICE = 'od 800 zł';
+const COMPANY_PRICE = 'od 2 500 zł';
+
 export const meta = {
-  title: 'Strony internetowe dla firm i specjalistów — web z pomysłem',
-  description:
-    'Strony internetowe, wizytówki i boty na Telegramie dla firm i specjalistów. Zdalnie w całej Polsce. Stała cena przed startem, na start tylko 30% zaliczki.',
+  title: `Strony internetowe dla firm ${LANDING_PRICE} — web z pomysłem`,
+  description: `Landing page i strona wizytówka ${LANDING_PRICE}, strona firmowa ${COMPANY_PRICE}. Stała cena na piśmie, 30% zaliczki, odpowiedź w 24 h. Zdalnie w całej Polsce.`,
   skipLink: 'Przejdź do treści',
 } as const;
 
@@ -31,6 +34,7 @@ export const nav = {
     { label: 'Jak pracuję', href: '/#proces' },
     { label: 'FAQ', href: '/#faq' },
   ],
+  cta: { label: 'Wyceń projekt', href: '/#kontakt' },
 } as const;
 
 export const hero = {
@@ -51,7 +55,7 @@ export const hero = {
   priceSeparator: ' · ',
   primaryCta: { label: 'Wyceń projekt →', href: '#kontakt' },
   secondaryCta: { label: 'Zobacz projekty ↓', href: '#projekty' },
-  note: 'Odpowiadam do 24 h w dni robocze · wycena na piśmie gratis',
+  note: 'Odpowiadam w ciągu 24 h w dni robocze · wycena na piśmie gratis',
   imageAlt:
     'Duża żarówka w stylu retro ze świecącym żarnikiem, w mosiężnej oprawie na terakotowej podstawie',
   visualCaption: 'Od pierwszej iskry do działającej strony.',
@@ -61,10 +65,12 @@ export const trustBar = {
   ariaLabel: 'Co obiecuję',
   items: [
     { id: 'price', text: 'Stała cena na piśmie' },
-    { id: 'reply', text: 'Odpowiadam do 24 h w dni robocze' },
+    { id: 'reply', text: 'Odpowiadam w ciągu 24 h w dni robocze' },
     { id: 'deposit', text: 'Na start tylko 30% zaliczki' },
-    { id: 'ownership', text: 'Domena na Twoje dane, kod na własność' },
-    { id: 'speed', text: 'Szybko otwiera się na telefonie' },
+    // Без «kod na własność»: перехід майнових прав потребує письмової umowy (art. 53 pr. aut.).
+    // Повернути, коли буде шаблон umowy з переходом прав.
+    { id: 'ownership', text: 'Domena na Twoje dane, pliki strony u Ciebie' },
+    { id: 'speed', text: 'Strona szybko działa na telefonie' },
     { id: 'languages', text: 'Po polsku i po ukraińsku' },
   ],
 } as const;
@@ -73,15 +79,15 @@ export const servicesSection = {
   id: 'uslugi',
   eyebrow: 'Usługi i ceny',
   title: 'Co mogę dla Ciebie zrobić',
-  lead: 'Cztery usługi z ceną „od” podaną z góry. To kwoty końcowe, bez ukrytych dopłat. Dokładną sumę zapisujemy w wycenie, zanim cokolwiek zapłacisz.',
+  lead: 'Cztery usługi z ceną startową podaną z góry, bez ukrytych dopłat. Dokładną sumę zapisujemy w wycenie, zanim cokolwiek zapłacisz.',
   forWhomLabel: 'Dla kogo:',
   // Дату оновлювати разом із цінами.
   pricesUpdated: 'Ceny aktualne na grudzień 2026.',
   notIncluded:
     'Poza ceną: domena (zwykle 50–⁠100 zł rocznie) i hosting do wyboru: darmowy (Cloudflare lub Netlify, 0 zł) albo polski, jeśli wolisz (zwykle 100–⁠300 zł rocznie). Płatne zdjęcia czy wtyczki — tylko jeśli będą potrzebne. Ich koszt zawsze podaję w wycenie.',
   firstClients: {
-    title: 'Program na start: 3 miejsca z rabatem −30%.',
-    text: 'Buduję portfolio z prawdziwymi firmami. W zamian za rabat proszę o szczerą opinię i zgodę na pokazanie Twojej strony jako przykładu.',
+    title: 'Program na start: 3 miejsca z rabatem 30%.',
+    text: 'Buduję portfolio na realnych projektach. W zamian za rabat proszę o szczerą opinię i zgodę na pokazanie Twojej strony jako przykładu.',
   },
 } as const;
 
@@ -98,7 +104,7 @@ export const services = [
       'Wersja mobilna i podstawowe SEO',
       'Formularz z powiadomieniem na e-mail',
     ],
-    price: 'od 800 zł',
+    price: LANDING_PRICE,
     time: '7–⁠14 dni',
     cta: 'Wyceń landing →',
   },
@@ -112,7 +118,7 @@ export const services = [
       'Mapa, lokalne SEO i pomoc z profilem firmy w Google',
       'Panel do edycji tekstów i zdjęć',
     ],
-    price: 'od 2 500 zł',
+    price: COMPANY_PRICE,
     time: '2–⁠4 tygodnie',
     cta: 'Wyceń stronę →',
   },
@@ -204,7 +210,7 @@ export const featuredProject = {
     {
       id: 'tracking',
       value: '0',
-      label: 'cookies — bez okienka zgody na wejściu',
+      label: 'cookies — bez wyskakującego okienka zgody',
     },
   ],
 } as const;
@@ -277,13 +283,13 @@ export const processSection = {
       id: 'projekt',
       label: 'Krok 2 · zwykle 2–⁠4 dni',
       title: 'Projekt',
-      text: 'Makieta i styl, 2 rundy poprawek, zanim napiszę kod. Nie pasuje? Kończymy, a płacisz tylko 30% zaliczki.',
+      text: 'Makieta i styl, 2 rundy poprawek, zanim napiszę kod. Nie pasuje? Kończymy — zapłacisz tylko 30% zaliczki.',
     },
     {
       id: 'kodowanie',
       label: 'Krok 3 · zwykle 1–⁠2 tygodnie',
       title: 'Kodowanie',
-      text: 'Postęp widzisz na bieżąco pod roboczym linkiem.',
+      text: 'Postęp widzisz na bieżąco pod linkiem testowym.',
     },
     {
       id: 'start',
@@ -328,7 +334,7 @@ export const faq = [
     id: 'sam',
     question: 'Pracujesz sam? Co, jeśli zachorujesz?',
     answer:
-      'Tak, rozmawiasz z osobą, która pisze kod. Domena i hosting są na Twoje dane, a kod należy do Ciebie, więc stronę zawsze może przejąć ktoś inny.',
+      'Tak, rozmawiasz z osobą, która pisze kod. Jeśli zachoruję, od razu dam Ci znać i razem ustalimy nowy termin — postęp i tak widzisz na bieżąco pod linkiem testowym. Domena i hosting są na Twoje dane, a komplet plików strony przekazuję Tobie, więc stronę zawsze może przejąć ktoś inny.',
   },
   {
     id: 'faktura',
@@ -352,7 +358,8 @@ export const faq = [
     id: 'wlasnosc',
     question: 'Czy strona będzie moja?',
     answer:
-      'Tak. Domenę kupujesz na swoje dane, a po odbiorze dostajesz cały kod. Opieka jest opcjonalna.',
+      // Без «Tak» і обіцянки прав: перехід прав потребує письмової umowy (art. 53 pr. aut.) — шаблону ще немає.
+      'Domenę kupujesz na swoje dane, a po odbiorze przekazuję Ci komplet plików strony. Wszystkie warunki zapisujemy na piśmie w wycenie, zanim cokolwiek zapłacisz. Opieka jest opcjonalna.',
   },
   {
     id: 'platnosc',
@@ -364,7 +371,7 @@ export const faq = [
     id: 'zdalnie',
     question: 'Pracujesz tylko lokalnie?',
     answer:
-      'Nie, pracuję zdalnie z klientami z całej Polski. Rozmawiamy online albo przez telefon, a postęp widzisz pod roboczym linkiem.',
+      'Nie, pracuję zdalnie z klientami z całej Polski. Rozmawiamy online albo przez telefon, a postęp widzisz pod linkiem testowym.',
   },
 ] as const;
 
@@ -373,7 +380,7 @@ export const contact = {
   // Один проєкт за раз: якість + ліміт działalności nierejestrowanej — 10 813,50 zł доходу на квартал (2026).
   status: 'Przyjmuję zapytania · 1 projekt naraz',
   title: 'Bezpłatna wycena albo mini-audyt Twojej strony',
-  text: 'Napisz kilka słów o firmie. Odpowiem do 24 h w dni robocze z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
+  text: 'Napisz kilka słów o firmie. Odpowiem w ciągu 24 h w dni robocze z wyceną albo pytaniami, a jeśli masz już stronę — także z mini-audytem.',
   // Заглушки в [дужках] Роман заповнює сам.
   // Порядок: спершу канали, якими користується більшість поляків, Telegram — останнім.
   channels: [
@@ -441,7 +448,8 @@ export const quickContact = {
 export const contactForm = {
   ariaLabel: 'Formularz kontaktowy',
   optionalHint: '(opcjonalnie)',
-  // isRequired — для серверної валідації на етапі відправки.
+  // isRequired — що бачить відвідувач: атрибут required і позначка «*» або «(opcjonalnie)».
+  // Сервер перевіряє окремо (lib/contactSchema.ts) — тримати обидва місця узгодженими.
   fields: {
     name: {
       label: 'Imię',
@@ -479,13 +487,13 @@ export const contactForm = {
     after: '.',
   },
   submit: 'Wyślij zapytanie',
-  note: 'Odpowiadam do 24 h w dni robocze.',
+  note: 'Odpowiadam w ciągu 24 h w dni robocze.',
   // Приховане поле-пастка для ботів (honeypot). Людина його не бачить.
   honeypotLabel: 'Nie wypełniaj tego pola',
   // Повідомлення Server Action sendContact. Потребують вичитки носієм.
   messages: {
     sending: 'Wysyłam…',
-    success: 'Dziękuję! Twoje zapytanie dotarło. Odpowiem do 24 h w dni robocze.',
+    success: 'Dziękuję! Twoje zapytanie dotarło. Odpowiem w ciągu 24 h w dni robocze.',
     error:
       'Coś poszło nie tak. Spróbuj ponownie albo napisz na WhatsAppie lub e-mailem.',
     rateLimited: 'Za dużo prób. Spróbuj ponownie za kilka minut.',
@@ -552,7 +560,7 @@ export const notFound = {
 export const errorPage = {
   code: 'Ups',
   title: 'Coś poszło nie tak',
-  text: 'Strona nie załadowała się poprawnie. Spróbuj ponownie albo napisz do mnie na WhatsApp lub e-mail — odpowiem do 24 h w dni robocze.',
+  text: 'Strona nie załadowała się poprawnie. Spróbuj ponownie albo napisz do mnie na WhatsApp lub e-mail — odpowiem w ciągu 24 h w dni robocze.',
   retryLabel: 'Spróbuj ponownie',
 } as const;
 
