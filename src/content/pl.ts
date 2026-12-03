@@ -444,7 +444,8 @@ export const quickContact = {
 export const contactForm = {
   ariaLabel: 'Formularz kontaktowy',
   optionalHint: '(opcjonalnie)',
-  // isRequired — для серверної валідації на етапі відправки.
+  // isRequired — що бачить відвідувач: атрибут required і позначка «*» або «(opcjonalnie)».
+  // Сервер перевіряє окремо (lib/contactSchema.ts) — тримати обидва місця узгодженими.
   fields: {
     name: {
       label: 'Imię',

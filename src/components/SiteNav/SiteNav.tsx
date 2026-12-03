@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { nav } from '@/content/pl';
+import { useDismissable } from '@/hooks/useDismissable';
 import css from './SiteNav.module.css';
 
 const PANEL_ID = 'site-menu';
@@ -14,30 +15,17 @@ export const SiteNav = () => {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  // Tab з останнього пункту веде фокус на сторінку — меню закривається.
+  useDismissable({
+    isOpen,
+    setIsOpen,
+    insideRefs: [panelRef, toggleRef],
+    toggleRef,
+    shouldCloseOnFocusOut: true,
+  });
+
   useEffect(() => {
     if (!isOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setIsOpen(false);
-      toggleRef.current?.focus();
-    };
-
-    const isInsideMenu = (target: EventTarget | null) =>
-      target instanceof Node &&
-      Boolean(
-        panelRef.current?.contains(target) ||
-        toggleRef.current?.contains(target),
-      );
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!isInsideMenu(event.target)) setIsOpen(false);
-    };
-
-    // Tab з останнього пункту веде фокус на сторінку — меню закривається (WAI-ARIA APG, disclosure navigation).
-    const handleFocusIn = (event: FocusEvent) => {
-      if (!isInsideMenu(event.target)) setIsOpen(false);
-    };
 
     // З 768 бургер зникає; без цього після звуження вікна меню знову було б розкрите.
     const desktopNav = window.matchMedia(DESKTOP_NAV_QUERY);
@@ -45,14 +33,8 @@ export const SiteNav = () => {
       if (event.matches) setIsOpen(false);
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('pointerdown', handlePointerDown);
-    document.addEventListener('focusin', handleFocusIn);
     desktopNav.addEventListener('change', handleBreakpointChange);
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('pointerdown', handlePointerDown);
-      document.removeEventListener('focusin', handleFocusIn);
       desktopNav.removeEventListener('change', handleBreakpointChange);
     };
   }, [isOpen]);

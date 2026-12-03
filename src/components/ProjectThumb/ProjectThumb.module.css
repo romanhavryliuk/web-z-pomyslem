@@ -10,11 +10,3 @@
   object-fit: cover;
   object-position: top;
 }
-
-.surface {
-  background-color: var(--color-surface);
-}
-
-.butter {
-  background-color: var(--color-butter);
-}

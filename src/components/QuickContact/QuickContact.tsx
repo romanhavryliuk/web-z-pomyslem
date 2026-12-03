@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { contact, quickContact } from '@/content/pl';
 import { ContactIcon } from '@/components/ContactIcon';
+import { useDismissable } from '@/hooks/useDismissable';
 import css from './QuickContact.module.css';
 
 const MENU_ID = 'quick-contact-menu';
@@ -62,27 +63,12 @@ export const QuickContact = () => {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setIsOpen(false);
-      toggleRef.current?.focus();
-    };
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!(event.target instanceof Node)) return;
-      if (!wrapperRef.current?.contains(event.target)) setIsOpen(false);
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('pointerdown', handlePointerDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('pointerdown', handlePointerDown);
-    };
-  }, [isOpen]);
+  useDismissable({
+    isOpen,
+    setIsOpen,
+    insideRefs: [wrapperRef],
+    toggleRef,
+  });
 
   // Вибір каналу закриває меню (делегування замість onClick на кожному посиланні).
   const handleMenuClick = (event: MouseEvent<HTMLUListElement>) => {
