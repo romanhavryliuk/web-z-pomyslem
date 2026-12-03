@@ -8,6 +8,8 @@ const isDev = process.env.NODE_ENV !== 'production';
 // Шрифти й картинки свої; форму обробляє власний Server Action.
 // У dev React потребує eval, а HMR — WebSocket.
 const PLERDY_ORIGIN = 'https://a.plerdy.com';
+// Запис сесій Plerdy шле дані через WebSocket (wss://a.plerdy.com/video_save).
+const PLERDY_SOCKET = 'wss://a.plerdy.com';
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -15,7 +17,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' ${PLERDY_ORIGIN}${isDev ? ' ws: wss:' : ''}`,
+  `connect-src 'self' ${PLERDY_ORIGIN} ${PLERDY_SOCKET}${isDev ? ' ws: wss:' : ''}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
